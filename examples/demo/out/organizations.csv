@@ -1,0 +1,4 @@
+id,name,type_code,active,city,part_of,org_no,source
+org1,Fictional Valley Hospital,hosp,true,Testville,,ORG-0001,clinic.json#entry[0]
+org2,Imaginary Lakes Clinic,clinic,true,Sampleton,org1,ORG-0002,clinic.json#entry[1]
+org3,Sample Ridge Health,clinic,true,Demoburg,,ORG-0003,clinic.json#entry[2]

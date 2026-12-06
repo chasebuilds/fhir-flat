@@ -1,0 +1,1953 @@
+{
+  "resourceType": "Bundle",
+  "id": "clinic-export",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Organization/org1",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/org-id",
+            "value": "ORG-0001"
+          }
+        ],
+        "name": "Fictional Valley Hospital",
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://example.org/codes/org-type",
+                "code": "hosp"
+              }
+            ]
+          }
+        ],
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Testville",
+            "state": "ZZ"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Organization/org2",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/org-id",
+            "value": "ORG-0002"
+          }
+        ],
+        "name": "Imaginary Lakes Clinic",
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://example.org/codes/org-type",
+                "code": "clinic"
+              }
+            ]
+          }
+        ],
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Sampleton",
+            "state": "ZZ"
+          }
+        ],
+        "partOf": {
+          "reference": "Organization/org1"
+        }
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Organization/org3",
+      "resource": {
+        "resourceType": "Organization",
+        "id": "org3",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/org-id",
+            "value": "ORG-0003"
+          }
+        ],
+        "name": "Sample Ridge Health",
+        "active": true,
+        "type": [
+          {
+            "coding": [
+              {
+                "system": "http://example.org/codes/org-type",
+                "code": "clinic"
+              }
+            ]
+          }
+        ],
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Demoburg",
+            "state": "ZZ"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Practitioner/pr1",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/practitioner-id",
+            "value": "PR-101"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Samplemd",
+            "given": [
+              "Oscar"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://example.org/codes/qualification",
+                  "code": "MD"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Practitioner/pr2",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/practitioner-id",
+            "value": "PR-102"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Fakedoc",
+            "given": [
+              "Papa"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://example.org/codes/qualification",
+                  "code": "MD"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Practitioner/pr3",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr3",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/practitioner-id",
+            "value": "PR-103"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Fakedoc",
+            "given": [
+              "Mike"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://example.org/codes/qualification",
+                  "code": "RN"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Practitioner/pr4",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr4",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/practitioner-id",
+            "value": "PR-104"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Samplemd",
+            "given": [
+              "Lima"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://example.org/codes/qualification",
+                  "code": "NP"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Practitioner/pr5",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr5",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/practitioner-id",
+            "value": "PR-105"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Fakedoc",
+            "given": [
+              "Oscar"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://example.org/codes/qualification",
+                  "code": "MD"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Practitioner/pr6",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr6",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/practitioner-id",
+            "value": "PR-106"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Fakedoc",
+            "given": [
+              "Gamma"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://example.org/codes/qualification",
+                  "code": "RN"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p001",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p001",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100017"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Testpatient",
+            "given": [
+              "Echo"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1961-10-09",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Sampleton",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org1"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr6"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://example.org/fhir/ext/ethnicity",
+            "valueString": "sample-group-b"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p002",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p002",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100034"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Demosubject",
+            "given": [
+              "Bravo"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1974-02-16",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Demoburg",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org2"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr2"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p003",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p003",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100051"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Fakefamily",
+            "given": [
+              "Gamma"
+            ]
+          }
+        ],
+        "gender": "other",
+        "birthDate": "1960-07-22",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Sampleton",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org3"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr3"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://example.org/fhir/ext/ethnicity",
+            "valueString": "sample-group-a"
+          }
+        ],
+        "favouriteColor": "teal"
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p004",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p004",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100068"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Demosubject",
+            "given": [
+              "Alpha"
+            ]
+          }
+        ],
+        "gender": "other",
+        "birthDate": "1981-10-21",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Demoburg",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org3"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr5"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://example.org/fhir/ext/ethnicity",
+            "valueString": "sample-group-a"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p005",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p005",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100085"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Demosubject",
+            "given": [
+              "Lima"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1981-02-23",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Sampleton",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org2"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr5"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p006",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p006",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100102"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Fakefamily",
+            "given": [
+              "Foxtrot"
+            ]
+          }
+        ],
+        "gender": "other",
+        "birthDate": "1965-08-25",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Testville",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org3"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr2"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p007",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p007",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100119"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Demosubject",
+            "given": [
+              "Papa"
+            ]
+          }
+        ],
+        "gender": "other",
+        "birthDate": "1989-05-16",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Demoburg",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org1"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr4"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p008",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p008",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100136"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Sampleperson",
+            "given": [
+              "Bravo"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1950-08-17",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Sampleton",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org1"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr6"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p009",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p009",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100153"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Demosubject",
+            "given": [
+              "Delta"
+            ]
+          }
+        ],
+        "gender": "M",
+        "birthDate": "1992-11-17",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Testville",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org3"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr1"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p010",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p010",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100170"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Fakefamily",
+            "given": [
+              "Alpha"
+            ]
+          }
+        ],
+        "gender": "other",
+        "birthDate": "1946-12-21",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Sampleton",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org3"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr6"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://example.org/fhir/ext/ethnicity",
+            "valueString": "sample-group-b"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p011",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p011",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100187"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Sampleperson",
+            "given": [
+              "Lima"
+            ]
+          }
+        ],
+        "gender": "other",
+        "birthDate": "1968-11-02",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Testville",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org1"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr1"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://example.org/fhir/ext/ethnicity",
+            "valueString": "sample-group-a"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p012",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p012",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100204"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Demosubject",
+            "given": [
+              "Echo"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2004-03-26",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Demoburg",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org1"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr5"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://example.org/fhir/ext/ethnicity",
+            "valueString": "sample-group-a"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p013",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p013",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100221"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Demosubject",
+            "given": [
+              "Echo"
+            ]
+          }
+        ],
+        "gender": "other",
+        "birthDate": "1954-02-22",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Testville",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org3"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr3"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://example.org/fhir/ext/ethnicity",
+            "valueString": "sample-group-b"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p014",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p014",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100238"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Demosubject",
+            "given": [
+              "Bravo"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1995-11-08",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Demoburg",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org3"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr2"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p015",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p015",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100255"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Sampleperson",
+            "given": [
+              "Lima"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1962-03-10",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Demoburg",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org3"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr5"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p016",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p016",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100272"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Testpatient",
+            "given": [
+              "Bravo"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "2004-08-02",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Sampleton",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org2"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr6"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p017",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p017",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100289"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Fakefamily",
+            "given": [
+              "Foxtrot"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1957-12-12",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Testville",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org1"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr2"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p018",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p018",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100306"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Sampleperson",
+            "given": [
+              "Echo"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1978-05-11",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Testville",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org2"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr6"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://example.org/fhir/ext/ethnicity",
+            "valueString": "sample-group-b"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patient/p025",
+      "resource": {
+        "resourceType": "Patient",
+        "id": "p025",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/mrn",
+            "value": "TM100425"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Sampleperson",
+            "given": [
+              "Foxtrot"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1962-01-23",
+        "address": [
+          {
+            "line": [
+              "1 Nowhere Lane"
+            ],
+            "city": "Sampleton",
+            "state": "ZZ"
+          }
+        ],
+        "managingOrganization": {
+          "reference": "Organization/org1"
+        },
+        "generalPractitioner": [
+          {
+            "reference": "Practitioner/pr1"
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://example.org/fhir/ext/ethnicity",
+            "valueString": "sample-group-b"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0001",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0001",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-albu",
+              "display": "Albuterol inhaler"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p003"
+        },
+        "requester": {
+          "reference": "Practitioner/pr4"
+        },
+        "authoredOn": "2026-01-27T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0002",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0002",
+        "status": "completed",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-metf",
+              "display": "Metformin 500 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p004"
+        },
+        "requester": {
+          "reference": "Practitioner/pr6"
+        },
+        "authoredOn": "2026-04-23T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0003",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0003",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-lisin",
+              "display": "Lisinopril 10 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p005"
+        },
+        "requester": {
+          "reference": "#pr-c0003"
+        },
+        "authoredOn": "2026-04-02T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice daily"
+          }
+        ],
+        "contained": [
+          {
+            "resourceType": "Practitioner",
+            "id": "pr-c0003",
+            "name": [
+              {
+                "family": "Fakedoc",
+                "given": [
+                  "Contained"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0004",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0004",
+        "status": "completed",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-metf",
+              "display": "Metformin 500 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p007"
+        },
+        "requester": {
+          "reference": "Practitioner/pr2"
+        },
+        "authoredOn": "2026-07-16T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "2 puffs as needed"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0005",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0005",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-albu",
+              "display": "Albuterol inhaler"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p008"
+        },
+        "requester": {
+          "reference": "Practitioner/pr6"
+        },
+        "authoredOn": "2026-07-20T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0006",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0006",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-albu",
+              "display": "Albuterol inhaler"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p010"
+        },
+        "requester": {
+          "reference": "Practitioner/pr3"
+        },
+        "authoredOn": "2026-07-27T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0007",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0007",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-lisin",
+              "display": "Lisinopril 10 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p011"
+        },
+        "requester": {
+          "reference": "Practitioner/pr2"
+        },
+        "authoredOn": "2026-05-08T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0008",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0008",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-metf",
+              "display": "Metformin 500 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p012"
+        },
+        "requester": {
+          "reference": "Practitioner/pr5"
+        },
+        "authoredOn": "2026-02-21T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0009",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0009",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-amlo",
+              "display": "Amlodipine 5 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p013"
+        },
+        "requester": {
+          "reference": "Practitioner/pr3"
+        },
+        "authoredOn": "2026-05-19T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0010",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0010",
+        "status": "completed",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-metf",
+              "display": "Metformin 500 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p014"
+        },
+        "requester": {
+          "reference": "Practitioner/pr6"
+        },
+        "authoredOn": "2026-07-02T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0011",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0011",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-amlo",
+              "display": "Amlodipine 5 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p015"
+        },
+        "requester": {
+          "reference": "Practitioner/pr5"
+        },
+        "authoredOn": "2026-09-01T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "2 puffs as needed"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0012",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0012",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-lisin",
+              "display": "Lisinopril 10 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p016"
+        },
+        "requester": {
+          "reference": "Practitioner/pr5"
+        },
+        "authoredOn": "2026-01-20T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0013",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0013",
+        "status": "completed",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-albu",
+              "display": "Albuterol inhaler"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p017"
+        },
+        "requester": {
+          "reference": "Practitioner/pr6"
+        },
+        "authoredOn": "2026-01-18T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0014",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0014",
+        "status": "completed",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-lisin",
+              "display": "Lisinopril 10 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p018"
+        },
+        "requester": {
+          "reference": "Practitioner/pr5"
+        },
+        "authoredOn": "2026-05-01T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0015",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0015",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-lisin",
+              "display": "Lisinopril 10 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p019"
+        },
+        "requester": {
+          "reference": "Practitioner/pr2"
+        },
+        "authoredOn": "2026-05-05T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "2 puffs as needed"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0016",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0016",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-lisin",
+              "display": "Lisinopril 10 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p021"
+        },
+        "requester": {
+          "reference": "Practitioner/pr2"
+        },
+        "authoredOn": "2026-03-16T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0017",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0017",
+        "status": "completed",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-lisin",
+              "display": "Lisinopril 10 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p022"
+        },
+        "requester": {
+          "reference": "#pr-c0017"
+        },
+        "authoredOn": "2026-09-02T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet daily"
+          }
+        ],
+        "contained": [
+          {
+            "resourceType": "Practitioner",
+            "id": "pr-c0017",
+            "name": [
+              {
+                "family": "Fakedoc",
+                "given": [
+                  "Contained"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0018",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0018",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-albu",
+              "display": "Albuterol inhaler"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p023"
+        },
+        "requester": {
+          "reference": "Practitioner/pr6"
+        },
+        "authoredOn": "2026-03-31T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "2 puffs as needed"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0019",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0019",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "code": "rx-amlo",
+              "display": "Amlodipine 5 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p024"
+        },
+        "requester": {
+          "reference": "Practitioner/pr2"
+        },
+        "authoredOn": "2026-01-11T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0020",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0020",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-amlo",
+              "display": "Amlodipine 5 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p025"
+        },
+        "requester": {
+          "reference": "Practitioner/pr5"
+        },
+        "authoredOn": "2026-03-02T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "2 puffs as needed"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0021",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0021",
+        "status": "active",
+        "intent": "request",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-metf",
+              "display": "Metformin 500 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p026"
+        },
+        "requester": {
+          "reference": "Practitioner/pr2"
+        },
+        "authoredOn": "2026-02-27T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0022",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0022",
+        "status": "completed",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-albu",
+              "display": "Albuterol inhaler"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p030"
+        },
+        "requester": {
+          "reference": "Practitioner/pr1"
+        },
+        "authoredOn": "2026-08-16T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0023",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0023",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-albu",
+              "display": "Albuterol inhaler"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p032"
+        },
+        "requester": {
+          "reference": "Practitioner/pr99"
+        },
+        "authoredOn": "2026-04-14T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0024",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0024",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-lisin",
+              "display": "Lisinopril 10 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p034"
+        },
+        "requester": {
+          "reference": "#pr-c0024"
+        },
+        "authoredOn": "2026-04-09T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "2 puffs as needed"
+          }
+        ],
+        "contained": [
+          {
+            "resourceType": "Practitioner",
+            "id": "pr-c0024",
+            "name": [
+              {
+                "family": "Fakedoc",
+                "given": [
+                  "Contained"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/MedicationRequest/m0025",
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "m0025",
+        "status": "active",
+        "intent": "order",
+        "medicationCodeableConcept": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-rx",
+              "code": "rx-metf",
+              "display": "Metformin 500 mg tablet"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "Patient/p035"
+        },
+        "requester": {
+          "reference": "Practitioner/pr1"
+        },
+        "authoredOn": "2026-08-26T00:00:00Z",
+        "dosageInstruction": [
+          {
+            "text": "1 tablet twice daily"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Patiant/px01",
+      "resource": {
+        "resourceType": "Patiant",
+        "id": "px01",
+        "name": [
+          {
+            "family": "Testpatient"
+          }
+        ]
+      }
+    }
+  ]
+}

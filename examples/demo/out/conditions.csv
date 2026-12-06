@@ -1,0 +1,31 @@
+id,clinical_status,verification_status,category,code,code_system,display,patient_id,encounter_id,onset,recorded,source
+c0001,active,confirmed,problem-list-item,c-t2d,http://example.org/codes/sample-condition,Type 2 diabetes,p001,,2025-11-10,2026-03-09T00:00:00Z,Condition.ndjson#line 1
+c0002,active,confirmed,problem-list-item,c-t2d,http://example.org/codes/sample-condition,Type 2 diabetes,p004,,2023-01-14,2026-03-23T00:00:00Z,Condition.ndjson#line 2
+c0003,resolved,confirmed,problem-list-item,c-htn,http://example.org/codes/sample-condition,Hypertension,p005,,2023-08-16,2026-04-08T00:00:00Z,Condition.ndjson#line 3
+c0004,active,confirmed,problem-list-item,c-ckd,http://example.org/codes/sample-condition,Chronic kidney disease,p007,,2018-01-24,2026-02-08T00:00:00Z,Condition.ndjson#line 4
+c0005,active,confirmed,problem-list-item,c-ckd,http://example.org/codes/sample-condition,Chronic kidney disease,p008,,2025-02-24,2026-02-16T00:00:00Z,Condition.ndjson#line 6
+c0006,active,confirmed,problem-list-item,c-t2d,,Type 2 diabetes,p009,,2025-12-11,2026-03-11T00:00:00Z,Condition.ndjson#line 7
+c0007,resolved,confirmed,problem-list-item,c-asth,http://example.org/codes/sample-condition,Asthma,p010,,2023-08-10,2026-02-02T00:00:00Z,Condition.ndjson#line 8
+c0008,resolved,confirmed,problem-list-item,c-copd,http://example.org/codes/sample-condition,COPD,p011,,2024-07-11,2026-04-16T00:00:00Z,Condition.ndjson#line 9
+c0009,active,confirmed,problem-list-item,c-asth,http://example.org/codes/sample-condition,Asthma,p013,,2023-08-19,2026-03-03T00:00:00Z,Condition.ndjson#line 10
+c0010,resolved,confirmed,problem-list-item,c-copd,http://example.org/codes/sample-condition,COPD,p015,,2019-05-28,2026-05-30T00:00:00Z,Condition.ndjson#line 11
+c0011,active,confirmed,problem-list-item,c-copd,http://example.org/codes/sample-condition,COPD,p016,,2017-12-17,2026-04-13T00:00:00Z,Condition.ndjson#line 12
+c0012,active,confirmed,problem-list-item,c-ckd,http://example.org/codes/sample-condition,Chronic kidney disease,p017,,2024-03-15,2026-05-27T00:00:00Z,Condition.ndjson#line 13
+c0013,active,confirmed,problem-list-item,c-ckd,http://example.org/codes/sample-condition,Chronic kidney disease,p019,,2016-03-05,2026-05-12T00:00:00Z,Condition.ndjson#line 14
+c0014,active,confirmed,problem-list-item,c-asth,http://example.org/codes/sample-condition,Asthma,p020,,2020-04-27,2026-07-19T00:00:00Z,Condition.ndjson#line 15
+c0015,resolved,confirmed,problem-list-item,c-htn,http://example.org/codes/sample-condition,Hypertension,p021,,2016-03-14,2026-04-17T00:00:00Z,Condition.ndjson#line 16
+c0016,resolved,confirmed,problem-list-item,c-asth,http://example.org/codes/sample-condition,Asthma,p022,,2015-02-04,2026-02-28T00:00:00Z,Condition.ndjson#line 17
+c0017,resolved,confirmed,problem-list-item,c-t2d,http://example.org/codes/sample-condition,Type 2 diabetes,p023,,2024-06-07,2026-04-07T00:00:00Z,Condition.ndjson#line 18
+c0018,active,confirmed,problem-list-item,c-copd,http://example.org/codes/sample-condition,COPD,p024,,2019-01-27,2026-02-19T00:00:00Z,Condition.ndjson#line 19
+c0019,active,confirmed,problem-list-item,c-asth,http://example.org/codes/sample-condition,Asthma,p025,,March 2024,2026-05-02T00:00:00Z,Condition.ndjson#line 20
+,active,confirmed,problem-list-item,c-t2d,http://example.org/codes/sample-condition,Type 2 diabetes,p026,,2020-08-13,2026-03-17T00:00:00Z,Condition.ndjson#line 21
+c0021,ongoing,confirmed,problem-list-item,c-copd,http://example.org/codes/sample-condition,COPD,p027,,2024-02-04,2026-02-07T00:00:00Z,Condition.ndjson#line 22
+c0022,resolved,confirmed,problem-list-item,c-htn,http://example.org/codes/sample-condition,Hypertension,p028,,2020-01-11,2026-05-10T00:00:00Z,Condition.ndjson#line 23
+c0023,resolved,confirmed,problem-list-item,c-ckd,http://example.org/codes/sample-condition,Chronic kidney disease,p029,,2019-02-14,2026-04-08T00:00:00Z,Condition.ndjson#line 24
+c0024,resolved,confirmed,problem-list-item,c-ckd,http://example.org/codes/sample-condition,Chronic kidney disease,p030,,2019-08-19,2026-05-30T00:00:00Z,Condition.ndjson#line 25
+c0025,resolved,confirmed,problem-list-item,c-copd,http://example.org/codes/sample-condition,COPD,p031,,2017-08-01,2026-02-13T00:00:00Z,Condition.ndjson#line 26
+c0026,active,confirmed,problem-list-item,c-asth,http://example.org/codes/sample-condition,Asthma,p032,,2023-11-01,2026-06-12T00:00:00Z,Condition.ndjson#line 27
+c0027,resolved,confirmed,problem-list-item,c-htn,http://example.org/codes/sample-condition,Hypertension,p034,,2025-10-01,2026-06-24T00:00:00Z,Condition.ndjson#line 28
+c0028,active,confirmed,problem-list-item,c-asth,http://example.org/codes/sample-condition,Asthma,p035,,2018-02-01,2026-02-13T00:00:00Z,Condition.ndjson#line 29
+c0029,resolved,confirmed,problem-list-item,c-htn,http://example.org/codes/sample-condition,Hypertension,p036,,2025-12-20,2026-03-06T00:00:00Z,Condition.ndjson#line 30
+e23fbd32-58a6-4340-802a-d0ab8afdb592,,,,c-htn,http://example.org/codes/sample-condition,Hypertension,10ddc4c8-0419-4cc4-b8ba-1e37c9565463,,,,transaction.json#entry[4]

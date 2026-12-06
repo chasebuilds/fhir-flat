@@ -1,0 +1,38 @@
+fhir-flat 0.1.0 report
+7 files, 2 bundles, 390 resources
+388 rows in 7 views: patients 42, encounters 74, observations 208, conditions 30, medication_requests 25, practitioners 6, organizations 3
+48 issues (35 error, 13 warning) in 46 resources; 344 resources clean
+resource types: (unknown) 2, Condition 30, Encounter 74, MedicationRequest 25, Observation 208, Organization 3, Patient 42, Practitioner 6
+
+rule   sev      count  title
+FF001  error        2  JSON could not be parsed
+FF002  error        2  Resource has no id
+FF003  error        3  Duplicate id within resource type
+FF004  error        2  Unknown resourceType
+FF005  error        4  Reference does not resolve
+FF006  error        5  Required element missing
+FF007  error        4  Date or time format wrong
+FF008  error        3  Date or time value invalid
+FF009  warning      4  Coding without system
+FF010  warning      3  Quantity value without unit
+FF011  error        5  Code not in the allowed list
+FF012  error        2  Encounter ends before it starts
+FF013  error        3  Observation dated before the patient was born
+FF014  warning      2  Encounter starts after the patient's death
+FF015  warning      2  Element not mapped by the view (schema drift)
+FF016  warning      2  NDJSON line type does not match the file name
+
+schema drift
+  Patient.favouriteColor: 3 (view patients)
+  Observation.deviceNote: 2 (view observations)
+
+completeness (fill rate of the emptiest column per view)
+  patients: 42 rows, emptiest deceased 5%
+  encounters: 74 rows, emptiest patient_id 97%
+  observations: 208 rows, emptiest value_code 0%
+  conditions: 30 rows, emptiest encounter_id 0%
+  medication_requests: 25 rows, emptiest encounter_id 0%
+  practitioners: 6 rows, emptiest active 100%
+  organizations: 3 rows, emptiest part_of 33%
+
+Synthetic data only. Built from general knowledge of FHIR R4, not a certified or conformance-tested validator.

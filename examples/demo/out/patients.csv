@@ -1,0 +1,43 @@
+id,mrn,family,given,gender,birth_date,deceased,active,city,state,managing_org,primary_practitioner,ethnicity,source
+p019,TM100323,Fakefamily,Oscar,female,1956-06-28,,true,Demoburg,ZZ,org1,pr6,sample-group-a,Patient.ndjson#line 1
+p020,TM100340,Testpatient,Nova,male,1986-11-15,,true,Sampleton,ZZ,org3,pr3,sample-group-a,Patient.ndjson#line 2
+p021,TM100357,Testpatient,Foxtrot,other,1982-06-27,,true,Testville,ZZ,org3,pr6,,Patient.ndjson#line 3
+p022,TM100374,Testpatient,Oscar,other,1959-02-22,,true,Demoburg,ZZ,org3,pr1,,Patient.ndjson#line 4
+p023,TM100391,Demosubject,Mike,female,1977-08-20,,true,Demoburg,ZZ,org1,pr2,,Patient.ndjson#line 5
+p024,TM100408,Testpatient,Bravo,other,,,true,Demoburg,ZZ,org3,pr3,sample-group-b,Patient.ndjson#line 6
+p025,TM100425,Sampleperson,Foxtrot,female,1962-01-23,,true,Sampleton,ZZ,org1,pr1,sample-group-b,Patient.ndjson#line 7
+p026,TM100442,Testpatient,Echo,other,1952-08-20,,true,Testville,ZZ,org2,pr6,,Patient.ndjson#line 8
+p027,TM100459,Sampleperson,Papa,other,1959-04-15,,true,Demoburg,ZZ,org2,pr1,sample-group-b,Patient.ndjson#line 9
+p028,TM100476,Demosubject,Delta,male,1952-10-13,,true,Sampleton,ZZ,org1,pr1,sample-group-b,Patient.ndjson#line 10
+p029,TM100493,Testpatient,Kilo,male,1972-12-12,,true,Sampleton,ZZ,org1,pr5,sample-group-a,Patient.ndjson#line 11
+p030,TM100510,Sampleperson,Alpha,male,1942-11-04,,true,Sampleton,ZZ,org1,pr6,sample-group-a,Patient.ndjson#line 12
+p031,TM100527,Sampleperson,Oscar,other,1978-11-02,,true,Testville,ZZ,org1,pr4,sample-group-b,Patient.ndjson#line 13
+p032,TM100544,Fakefamily,Echo,female,1975-07-19,,true,Testville,ZZ,org3,pr6,,Patient.ndjson#line 14
+p033,TM100561,Fakefamily,Delta,female,1962-07-22,,true,Sampleton,ZZ,org3,pr2,,Patient.ndjson#line 15
+p034,TM100578,Testpatient,Echo,male,1990-02-30,,true,Sampleton,ZZ,org1,pr2,,Patient.ndjson#line 16
+p035,TM100595,Sampleperson,Oscar,male,03/14/1985,,true,Sampleton,ZZ,org1,pr5,,Patient.ndjson#line 17
+p036,TM100612,Fakefamily,Nova,male,1978-09-08,,true,Demoburg,ZZ,org1,pr4,,Patient.ndjson#line 18
+p101,TM101717,Sampleperson,Mike,male,1940-06-11,2026-02-01T00:00:00Z,true,Sampleton,ZZ,org1,pr2,,Patient.ndjson#line 19
+p102,TM101734,Demosubject,Mike,female,1945-06-12,2026-02-10T00:00:00Z,true,Demoburg,ZZ,org2,pr3,sample-group-a,Patient.ndjson#line 20
+p015,TM100255,Sampleperson,Lima,female,1962-03-10,,true,Demoburg,ZZ,org3,pr5,,Patient.ndjson#line 21
+p001,TM100017,Testpatient,Echo,male,1961-10-09,,true,Sampleton,ZZ,org1,pr6,sample-group-b,clinic.json#entry[9]
+p002,TM100034,Demosubject,Bravo,male,1974-02-16,,true,Demoburg,ZZ,org2,pr2,,clinic.json#entry[10]
+p003,TM100051,Fakefamily,Gamma,other,1960-07-22,,true,Sampleton,ZZ,org3,pr3,sample-group-a,clinic.json#entry[11]
+p004,TM100068,Demosubject,Alpha,other,1981-10-21,,true,Demoburg,ZZ,org3,pr5,sample-group-a,clinic.json#entry[12]
+p005,TM100085,Demosubject,Lima,male,1981-02-23,,true,Sampleton,ZZ,org2,pr5,,clinic.json#entry[13]
+p006,TM100102,Fakefamily,Foxtrot,other,1965-08-25,,true,Testville,ZZ,org3,pr2,,clinic.json#entry[14]
+p007,TM100119,Demosubject,Papa,other,1989-05-16,,true,Demoburg,ZZ,org1,pr4,,clinic.json#entry[15]
+p008,TM100136,Sampleperson,Bravo,male,1950-08-17,,true,Sampleton,ZZ,org1,pr6,,clinic.json#entry[16]
+p009,TM100153,Demosubject,Delta,M,1992-11-17,,true,Testville,ZZ,org3,pr1,,clinic.json#entry[17]
+p010,TM100170,Fakefamily,Alpha,other,1946-12-21,,true,Sampleton,ZZ,org3,pr6,sample-group-b,clinic.json#entry[18]
+p011,TM100187,Sampleperson,Lima,other,1968-11-02,,true,Testville,ZZ,org1,pr1,sample-group-a,clinic.json#entry[19]
+p012,TM100204,Demosubject,Echo,female,2004-03-26,,true,Demoburg,ZZ,org1,pr5,sample-group-a,clinic.json#entry[20]
+p013,TM100221,Demosubject,Echo,other,1954-02-22,,true,Testville,ZZ,org3,pr3,sample-group-b,clinic.json#entry[21]
+p014,TM100238,Demosubject,Bravo,female,1995-11-08,,true,Demoburg,ZZ,org3,pr2,,clinic.json#entry[22]
+p015,TM100255,Sampleperson,Lima,female,1962-03-10,,true,Demoburg,ZZ,org3,pr5,,clinic.json#entry[23]
+p016,TM100272,Testpatient,Bravo,female,2004-08-02,,true,Sampleton,ZZ,org2,pr6,,clinic.json#entry[24]
+p017,TM100289,Fakefamily,Foxtrot,male,1957-12-12,,true,Testville,ZZ,org1,pr2,,clinic.json#entry[25]
+p018,TM100306,Sampleperson,Echo,male,1978-05-11,,true,Testville,ZZ,org2,pr6,sample-group-b,clinic.json#entry[26]
+p025,TM100425,Sampleperson,Foxtrot,female,1962-01-23,,true,Sampleton,ZZ,org1,pr1,sample-group-b,clinic.json#entry[27]
+ef8bf7ff-3065-4cdb-9768-00162decc00a,,Demosubject,Zulu,female,1988-04-02,,,,,,,,transaction.json#entry[0]
+10ddc4c8-0419-4cc4-b8ba-1e37c9565463,,Fakefamily,Yankee,male,1971-11-23,,,,,,,,transaction.json#entry[1]

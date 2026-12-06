@@ -1,0 +1,2382 @@
+{
+  "version": "0.1.0",
+  "note": "Synthetic data only. Built from general knowledge of FHIR R4, not a certified or conformance-tested validator.",
+  "totals": {
+    "files": 7,
+    "bundles": 2,
+    "resources": 390,
+    "flattened": 388,
+    "skipped": 0,
+    "issues": 48,
+    "errors": 35,
+    "warnings": 13,
+    "flagged": 46,
+    "clean": 344
+  },
+  "resource_types": {
+    "(unknown)": 2,
+    "Condition": 30,
+    "Encounter": 74,
+    "MedicationRequest": 25,
+    "Observation": 208,
+    "Organization": 3,
+    "Patient": 42,
+    "Practitioner": 6
+  },
+  "rules": {
+    "FF001": {
+      "severity": "error",
+      "title": "JSON could not be parsed",
+      "count": 2
+    },
+    "FF002": {
+      "severity": "error",
+      "title": "Resource has no id",
+      "count": 2
+    },
+    "FF003": {
+      "severity": "error",
+      "title": "Duplicate id within resource type",
+      "count": 3
+    },
+    "FF004": {
+      "severity": "error",
+      "title": "Unknown resourceType",
+      "count": 2
+    },
+    "FF005": {
+      "severity": "error",
+      "title": "Reference does not resolve",
+      "count": 4
+    },
+    "FF006": {
+      "severity": "error",
+      "title": "Required element missing",
+      "count": 5
+    },
+    "FF007": {
+      "severity": "error",
+      "title": "Date or time format wrong",
+      "count": 4
+    },
+    "FF008": {
+      "severity": "error",
+      "title": "Date or time value invalid",
+      "count": 3
+    },
+    "FF009": {
+      "severity": "warning",
+      "title": "Coding without system",
+      "count": 4
+    },
+    "FF010": {
+      "severity": "warning",
+      "title": "Quantity value without unit",
+      "count": 3
+    },
+    "FF011": {
+      "severity": "error",
+      "title": "Code not in the allowed list",
+      "count": 5
+    },
+    "FF012": {
+      "severity": "error",
+      "title": "Encounter ends before it starts",
+      "count": 2
+    },
+    "FF013": {
+      "severity": "error",
+      "title": "Observation dated before the patient was born",
+      "count": 3
+    },
+    "FF014": {
+      "severity": "warning",
+      "title": "Encounter starts after the patient's death",
+      "count": 2
+    },
+    "FF015": {
+      "severity": "warning",
+      "title": "Element not mapped by the view (schema drift)",
+      "count": 2
+    },
+    "FF016": {
+      "severity": "warning",
+      "title": "NDJSON line type does not match the file name",
+      "count": 2
+    }
+  },
+  "views": {
+    "patients": {
+      "resource": "Patient",
+      "rows": 42,
+      "columns": [
+        "id",
+        "mrn",
+        "family",
+        "given",
+        "gender",
+        "birth_date",
+        "deceased",
+        "active",
+        "city",
+        "state",
+        "managing_org",
+        "primary_practitioner",
+        "ethnicity"
+      ]
+    },
+    "encounters": {
+      "resource": "Encounter",
+      "rows": 74,
+      "columns": [
+        "id",
+        "status",
+        "class_code",
+        "type_code",
+        "patient_id",
+        "practitioner_id",
+        "provider_id",
+        "start",
+        "end",
+        "reason_code",
+        "identifier"
+      ]
+    },
+    "observations": {
+      "resource": "Observation",
+      "rows": 208,
+      "columns": [
+        "id",
+        "status",
+        "category",
+        "code",
+        "code_system",
+        "display",
+        "patient_id",
+        "encounter_id",
+        "effective",
+        "issued",
+        "value_number",
+        "value_unit",
+        "value_string",
+        "value_code",
+        "interpretation",
+        "ref_low",
+        "ref_high",
+        "performer_id"
+      ]
+    },
+    "conditions": {
+      "resource": "Condition",
+      "rows": 30,
+      "columns": [
+        "id",
+        "clinical_status",
+        "verification_status",
+        "category",
+        "code",
+        "code_system",
+        "display",
+        "patient_id",
+        "encounter_id",
+        "onset",
+        "recorded"
+      ]
+    },
+    "medication_requests": {
+      "resource": "MedicationRequest",
+      "rows": 25,
+      "columns": [
+        "id",
+        "status",
+        "intent",
+        "medication_code",
+        "medication_system",
+        "medication",
+        "patient_id",
+        "encounter_id",
+        "requester_id",
+        "authored",
+        "dose_text"
+      ]
+    },
+    "practitioners": {
+      "resource": "Practitioner",
+      "rows": 6,
+      "columns": [
+        "id",
+        "family",
+        "given",
+        "active",
+        "qualification",
+        "practitioner_no"
+      ]
+    },
+    "organizations": {
+      "resource": "Organization",
+      "rows": 3,
+      "columns": [
+        "id",
+        "name",
+        "type_code",
+        "active",
+        "city",
+        "part_of",
+        "org_no"
+      ]
+    }
+  },
+  "drift": [
+    {
+      "view": "patients",
+      "path": "Patient.favouriteColor",
+      "count": 3
+    },
+    {
+      "view": "observations",
+      "path": "Observation.deviceNote",
+      "count": 2
+    }
+  ],
+  "completeness": [
+    {
+      "view": "patients",
+      "resource": "Patient",
+      "rows": 42,
+      "columns": [
+        {
+          "name": "id",
+          "filled": 42,
+          "rate": 1.0,
+          "distinct": 40,
+          "top": [
+            [
+              "p015",
+              2
+            ],
+            [
+              "p025",
+              2
+            ],
+            [
+              "10ddc4c8-0419-4cc4-b8ba-1e37c9565463",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "mrn",
+          "filled": 40,
+          "rate": 0.9524,
+          "distinct": 38,
+          "top": [
+            [
+              "TM100255",
+              2
+            ],
+            [
+              "TM100425",
+              2
+            ],
+            [
+              "TM100017",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "family",
+          "filled": 42,
+          "rate": 1.0,
+          "distinct": 4,
+          "top": [
+            [
+              "Demosubject",
+              12
+            ],
+            [
+              "Sampleperson",
+              12
+            ],
+            [
+              "Fakefamily",
+              9
+            ]
+          ]
+        },
+        {
+          "name": "given",
+          "filled": 42,
+          "rate": 1.0,
+          "distinct": 14,
+          "top": [
+            [
+              "Echo",
+              7
+            ],
+            [
+              "Bravo",
+              5
+            ],
+            [
+              "Foxtrot",
+              5
+            ]
+          ]
+        },
+        {
+          "name": "gender",
+          "filled": 42,
+          "rate": 1.0,
+          "distinct": 4,
+          "top": [
+            [
+              "male",
+              15
+            ],
+            [
+              "female",
+              13
+            ],
+            [
+              "other",
+              13
+            ]
+          ]
+        },
+        {
+          "name": "birth_date",
+          "filled": 41,
+          "rate": 0.9762,
+          "distinct": 39,
+          "top": [
+            [
+              "1962-01-23",
+              2
+            ],
+            [
+              "1962-03-10",
+              2
+            ],
+            [
+              "03/14/1985",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "deceased",
+          "filled": 2,
+          "rate": 0.0476,
+          "distinct": 2,
+          "top": [
+            [
+              "2026-02-01T00:00:00Z",
+              1
+            ],
+            [
+              "2026-02-10T00:00:00Z",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "active",
+          "filled": 40,
+          "rate": 0.9524,
+          "distinct": 1,
+          "top": [
+            [
+              "true",
+              40
+            ]
+          ]
+        },
+        {
+          "name": "city",
+          "filled": 40,
+          "rate": 0.9524,
+          "distinct": 3,
+          "top": [
+            [
+              "Sampleton",
+              16
+            ],
+            [
+              "Demoburg",
+              14
+            ],
+            [
+              "Testville",
+              10
+            ]
+          ]
+        },
+        {
+          "name": "state",
+          "filled": 40,
+          "rate": 0.9524,
+          "distinct": 1,
+          "top": [
+            [
+              "ZZ",
+              40
+            ]
+          ]
+        },
+        {
+          "name": "managing_org",
+          "filled": 40,
+          "rate": 0.9524,
+          "distinct": 3,
+          "top": [
+            [
+              "org1",
+              18
+            ],
+            [
+              "org3",
+              15
+            ],
+            [
+              "org2",
+              7
+            ]
+          ]
+        },
+        {
+          "name": "primary_practitioner",
+          "filled": 40,
+          "rate": 0.9524,
+          "distinct": 6,
+          "top": [
+            [
+              "pr6",
+              10
+            ],
+            [
+              "pr2",
+              8
+            ],
+            [
+              "pr1",
+              7
+            ]
+          ]
+        },
+        {
+          "name": "ethnicity",
+          "filled": 19,
+          "rate": 0.4524,
+          "distinct": 2,
+          "top": [
+            [
+              "sample-group-b",
+              10
+            ],
+            [
+              "sample-group-a",
+              9
+            ]
+          ]
+        }
+      ],
+      "codes": []
+    },
+    {
+      "view": "encounters",
+      "resource": "Encounter",
+      "rows": 74,
+      "columns": [
+        {
+          "name": "id",
+          "filled": 74,
+          "rate": 1.0,
+          "distinct": 74,
+          "top": [
+            [
+              "a246c5ce-6c4f-4940-bb46-a28b86638625",
+              1
+            ],
+            [
+              "e0001",
+              1
+            ],
+            [
+              "e0002",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "status",
+          "filled": 74,
+          "rate": 1.0,
+          "distinct": 2,
+          "top": [
+            [
+              "finished",
+              73
+            ],
+            [
+              "completed",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "class_code",
+          "filled": 74,
+          "rate": 1.0,
+          "distinct": 3,
+          "top": [
+            [
+              "AMB",
+              36
+            ],
+            [
+              "IMP",
+              20
+            ],
+            [
+              "EMER",
+              18
+            ]
+          ]
+        },
+        {
+          "name": "type_code",
+          "filled": 73,
+          "rate": 0.9865,
+          "distinct": 3,
+          "top": [
+            [
+              "followup",
+              26
+            ],
+            [
+              "visit",
+              26
+            ],
+            [
+              "admit",
+              21
+            ]
+          ]
+        },
+        {
+          "name": "patient_id",
+          "filled": 72,
+          "rate": 0.973,
+          "distinct": 38,
+          "top": [
+            [
+              "p005",
+              3
+            ],
+            [
+              "p010",
+              3
+            ],
+            [
+              "p012",
+              3
+            ]
+          ]
+        },
+        {
+          "name": "practitioner_id",
+          "filled": 73,
+          "rate": 0.9865,
+          "distinct": 6,
+          "top": [
+            [
+              "pr2",
+              19
+            ],
+            [
+              "pr1",
+              16
+            ],
+            [
+              "pr3",
+              10
+            ]
+          ]
+        },
+        {
+          "name": "provider_id",
+          "filled": 73,
+          "rate": 0.9865,
+          "distinct": 3,
+          "top": [
+            [
+              "org1",
+              26
+            ],
+            [
+              "org3",
+              25
+            ],
+            [
+              "org2",
+              22
+            ]
+          ]
+        },
+        {
+          "name": "start",
+          "filled": 74,
+          "rate": 1.0,
+          "distinct": 74,
+          "top": [
+            [
+              "2026-01-10T09:00:00Z",
+              1
+            ],
+            [
+              "2026-01-11T09:00:00Z",
+              1
+            ],
+            [
+              "2026-01-12T12:30:00Z",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "end",
+          "filled": 74,
+          "rate": 1.0,
+          "distinct": 73,
+          "top": [
+            [
+              "2026-04-18T06:30:00Z",
+              2
+            ],
+            [
+              "2026-01-10T10:00:00Z",
+              1
+            ],
+            [
+              "2026-01-11T10:00:00Z",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "reason_code",
+          "filled": 73,
+          "rate": 0.9865,
+          "distinct": 3,
+          "top": [
+            [
+              "r-pain",
+              30
+            ],
+            [
+              "r-cough",
+              25
+            ],
+            [
+              "r-check",
+              18
+            ]
+          ]
+        },
+        {
+          "name": "identifier",
+          "filled": 73,
+          "rate": 0.9865,
+          "distinct": 73,
+          "top": [
+            [
+              "ENC-1",
+              1
+            ],
+            [
+              "ENC-10",
+              1
+            ],
+            [
+              "ENC-11",
+              1
+            ]
+          ]
+        }
+      ],
+      "codes": [
+        {
+          "system": "http://example.org/codes/encounter-type",
+          "code": "followup",
+          "display": "",
+          "count": 26
+        },
+        {
+          "system": "http://example.org/codes/encounter-type",
+          "code": "visit",
+          "display": "",
+          "count": 26
+        },
+        {
+          "system": "http://example.org/codes/encounter-type",
+          "code": "admit",
+          "display": "",
+          "count": 21
+        },
+        {
+          "system": "http://example.org/codes/reason",
+          "code": "r-pain",
+          "display": "",
+          "count": 30
+        },
+        {
+          "system": "http://example.org/codes/reason",
+          "code": "r-cough",
+          "display": "",
+          "count": 25
+        },
+        {
+          "system": "http://example.org/codes/reason",
+          "code": "r-check",
+          "display": "",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "view": "observations",
+      "resource": "Observation",
+      "rows": 208,
+      "columns": [
+        {
+          "name": "id",
+          "filled": 207,
+          "rate": 0.9952,
+          "distinct": 206,
+          "top": [
+            [
+              "o0105",
+              2
+            ],
+            [
+              "f46742ee-2cd6-4b0e-be4c-42396a4b1c08",
+              1
+            ],
+            [
+              "o0001",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "status",
+          "filled": 207,
+          "rate": 0.9952,
+          "distinct": 2,
+          "top": [
+            [
+              "final",
+              206
+            ],
+            [
+              "done",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "category",
+          "filled": 207,
+          "rate": 0.9952,
+          "distinct": 3,
+          "top": [
+            [
+              "laboratory",
+              114
+            ],
+            [
+              "vital-signs",
+              60
+            ],
+            [
+              "survey",
+              33
+            ]
+          ]
+        },
+        {
+          "name": "code",
+          "filled": 207,
+          "rate": 0.9952,
+          "distinct": 9,
+          "top": [
+            [
+              "SCR-1",
+              33
+            ],
+            [
+              "718-7",
+              29
+            ],
+            [
+              "2345-7",
+              23
+            ]
+          ]
+        },
+        {
+          "name": "code_system",
+          "filled": 205,
+          "rate": 0.9856,
+          "distinct": 1,
+          "top": [
+            [
+              "http://example.org/codes/sample-obs",
+              205
+            ]
+          ]
+        },
+        {
+          "name": "display",
+          "filled": 207,
+          "rate": 0.9952,
+          "distinct": 9,
+          "top": [
+            [
+              "Sample screening",
+              33
+            ],
+            [
+              "Hemoglobin",
+              29
+            ],
+            [
+              "Glucose",
+              23
+            ]
+          ]
+        },
+        {
+          "name": "patient_id",
+          "filled": 207,
+          "rate": 0.9952,
+          "distinct": 37,
+          "top": [
+            [
+              "p012",
+              10
+            ],
+            [
+              "p021",
+              10
+            ],
+            [
+              "p023",
+              10
+            ]
+          ]
+        },
+        {
+          "name": "encounter_id",
+          "filled": 207,
+          "rate": 0.9952,
+          "distinct": 70,
+          "top": [
+            [
+              "e0036",
+              5
+            ],
+            [
+              "e0001",
+              4
+            ],
+            [
+              "e0003",
+              4
+            ]
+          ]
+        },
+        {
+          "name": "effective",
+          "filled": 208,
+          "rate": 1.0,
+          "distinct": 75,
+          "top": [
+            [
+              "2026-04-23T15:25:00Z",
+              5
+            ],
+            [
+              "2026-01-12T12:40:00Z",
+              4
+            ],
+            [
+              "2026-02-04T14:25:00Z",
+              4
+            ]
+          ]
+        },
+        {
+          "name": "issued",
+          "filled": 207,
+          "rate": 0.9952,
+          "distinct": 70,
+          "top": [
+            [
+              "2026-04-23T16:25:00Z",
+              5
+            ],
+            [
+              "2026-01-12T13:40:00Z",
+              4
+            ],
+            [
+              "2026-02-04T15:25:00Z",
+              4
+            ]
+          ]
+        },
+        {
+          "name": "value_number",
+          "filled": 175,
+          "rate": 0.8413,
+          "distinct": 147,
+          "top": [
+            [
+              "0.8",
+              5
+            ],
+            [
+              "0.6",
+              3
+            ],
+            [
+              "1.1",
+              3
+            ]
+          ]
+        },
+        {
+          "name": "value_unit",
+          "filled": 172,
+          "rate": 0.8269,
+          "distinct": 6,
+          "top": [
+            [
+              "mg/dL",
+              44
+            ],
+            [
+              "mmol/L",
+              40
+            ],
+            [
+              "g/dL",
+              29
+            ]
+          ]
+        },
+        {
+          "name": "value_string",
+          "filled": 33,
+          "rate": 0.1587,
+          "distinct": 2,
+          "top": [
+            [
+              "positive",
+              17
+            ],
+            [
+              "negative",
+              16
+            ]
+          ]
+        },
+        {
+          "name": "value_code",
+          "filled": 0,
+          "rate": 0.0,
+          "distinct": 0,
+          "top": []
+        },
+        {
+          "name": "interpretation",
+          "filled": 174,
+          "rate": 0.8365,
+          "distinct": 3,
+          "top": [
+            [
+              "N",
+              80
+            ],
+            [
+              "H",
+              54
+            ],
+            [
+              "L",
+              40
+            ]
+          ]
+        },
+        {
+          "name": "ref_low",
+          "filled": 174,
+          "rate": 0.8365,
+          "distinct": 8,
+          "top": [
+            [
+              "12",
+              29
+            ],
+            [
+              "135",
+              23
+            ],
+            [
+              "70",
+              23
+            ]
+          ]
+        },
+        {
+          "name": "ref_high",
+          "filled": 174,
+          "rate": 0.8365,
+          "distinct": 8,
+          "top": [
+            [
+              "16",
+              29
+            ],
+            [
+              "110",
+              23
+            ],
+            [
+              "145",
+              23
+            ]
+          ]
+        },
+        {
+          "name": "performer_id",
+          "filled": 207,
+          "rate": 0.9952,
+          "distinct": 6,
+          "top": [
+            [
+              "pr2",
+              43
+            ],
+            [
+              "pr1",
+              38
+            ],
+            [
+              "pr3",
+              35
+            ]
+          ]
+        }
+      ],
+      "codes": [
+        {
+          "system": "http://example.org/codes/obs-category",
+          "code": "laboratory",
+          "display": "",
+          "count": 114
+        },
+        {
+          "system": "http://example.org/codes/obs-category",
+          "code": "vital-signs",
+          "display": "",
+          "count": 60
+        },
+        {
+          "system": "http://example.org/codes/obs-category",
+          "code": "survey",
+          "display": "",
+          "count": 33
+        },
+        {
+          "system": "http://example.org/codes/sample-obs",
+          "code": "SCR-1",
+          "display": "Sample screening",
+          "count": 32
+        },
+        {
+          "system": "http://example.org/codes/sample-obs",
+          "code": "718-7",
+          "display": "Hemoglobin",
+          "count": 29
+        },
+        {
+          "system": "http://example.org/codes/sample-obs",
+          "code": "2345-7",
+          "display": "Glucose",
+          "count": 23
+        },
+        {
+          "system": "http://example.org/codes/interpretation",
+          "code": "N",
+          "display": "",
+          "count": 80
+        },
+        {
+          "system": "http://example.org/codes/interpretation",
+          "code": "H",
+          "display": "",
+          "count": 54
+        },
+        {
+          "system": "http://example.org/codes/interpretation",
+          "code": "L",
+          "display": "",
+          "count": 40
+        },
+        {
+          "system": "(no system)",
+          "code": "8480-6",
+          "display": "Systolic BP",
+          "count": 1
+        },
+        {
+          "system": "(no system)",
+          "code": "SCR-1",
+          "display": "Sample screening",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "view": "conditions",
+      "resource": "Condition",
+      "rows": 30,
+      "columns": [
+        {
+          "name": "id",
+          "filled": 29,
+          "rate": 0.9667,
+          "distinct": 29,
+          "top": [
+            [
+              "c0001",
+              1
+            ],
+            [
+              "c0002",
+              1
+            ],
+            [
+              "c0003",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "clinical_status",
+          "filled": 29,
+          "rate": 0.9667,
+          "distinct": 3,
+          "top": [
+            [
+              "active",
+              15
+            ],
+            [
+              "resolved",
+              13
+            ],
+            [
+              "ongoing",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "verification_status",
+          "filled": 29,
+          "rate": 0.9667,
+          "distinct": 1,
+          "top": [
+            [
+              "confirmed",
+              29
+            ]
+          ]
+        },
+        {
+          "name": "category",
+          "filled": 29,
+          "rate": 0.9667,
+          "distinct": 1,
+          "top": [
+            [
+              "problem-list-item",
+              29
+            ]
+          ]
+        },
+        {
+          "name": "code",
+          "filled": 30,
+          "rate": 1.0,
+          "distinct": 5,
+          "top": [
+            [
+              "c-asth",
+              7
+            ],
+            [
+              "c-ckd",
+              6
+            ],
+            [
+              "c-copd",
+              6
+            ]
+          ]
+        },
+        {
+          "name": "code_system",
+          "filled": 29,
+          "rate": 0.9667,
+          "distinct": 1,
+          "top": [
+            [
+              "http://example.org/codes/sample-condition",
+              29
+            ]
+          ]
+        },
+        {
+          "name": "display",
+          "filled": 30,
+          "rate": 1.0,
+          "distinct": 5,
+          "top": [
+            [
+              "Asthma",
+              7
+            ],
+            [
+              "COPD",
+              6
+            ],
+            [
+              "Chronic kidney disease",
+              6
+            ]
+          ]
+        },
+        {
+          "name": "patient_id",
+          "filled": 30,
+          "rate": 1.0,
+          "distinct": 30,
+          "top": [
+            [
+              "10ddc4c8-0419-4cc4-b8ba-1e37c9565463",
+              1
+            ],
+            [
+              "p001",
+              1
+            ],
+            [
+              "p004",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "encounter_id",
+          "filled": 0,
+          "rate": 0.0,
+          "distinct": 0,
+          "top": []
+        },
+        {
+          "name": "onset",
+          "filled": 29,
+          "rate": 0.9667,
+          "distinct": 29,
+          "top": [
+            [
+              "2015-02-04",
+              1
+            ],
+            [
+              "2016-03-05",
+              1
+            ],
+            [
+              "2016-03-14",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "recorded",
+          "filled": 29,
+          "rate": 0.9667,
+          "distinct": 26,
+          "top": [
+            [
+              "2026-02-13T00:00:00Z",
+              2
+            ],
+            [
+              "2026-04-08T00:00:00Z",
+              2
+            ],
+            [
+              "2026-05-30T00:00:00Z",
+              2
+            ]
+          ]
+        }
+      ],
+      "codes": [
+        {
+          "system": "http://example.org/codes/condition-category",
+          "code": "problem-list-item",
+          "display": "",
+          "count": 29
+        },
+        {
+          "system": "http://example.org/codes/condition-clinical",
+          "code": "active",
+          "display": "",
+          "count": 15
+        },
+        {
+          "system": "http://example.org/codes/condition-clinical",
+          "code": "resolved",
+          "display": "",
+          "count": 13
+        },
+        {
+          "system": "http://example.org/codes/condition-clinical",
+          "code": "ongoing",
+          "display": "",
+          "count": 1
+        },
+        {
+          "system": "http://example.org/codes/condition-verification",
+          "code": "confirmed",
+          "display": "",
+          "count": 29
+        },
+        {
+          "system": "http://example.org/codes/sample-condition",
+          "code": "c-asth",
+          "display": "Asthma",
+          "count": 7
+        },
+        {
+          "system": "http://example.org/codes/sample-condition",
+          "code": "c-ckd",
+          "display": "Chronic kidney disease",
+          "count": 6
+        },
+        {
+          "system": "http://example.org/codes/sample-condition",
+          "code": "c-copd",
+          "display": "COPD",
+          "count": 6
+        },
+        {
+          "system": "(no system)",
+          "code": "c-t2d",
+          "display": "Type 2 diabetes",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "view": "medication_requests",
+      "resource": "MedicationRequest",
+      "rows": 25,
+      "columns": [
+        {
+          "name": "id",
+          "filled": 25,
+          "rate": 1.0,
+          "distinct": 25,
+          "top": [
+            [
+              "m0001",
+              1
+            ],
+            [
+              "m0002",
+              1
+            ],
+            [
+              "m0003",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "status",
+          "filled": 25,
+          "rate": 1.0,
+          "distinct": 2,
+          "top": [
+            [
+              "active",
+              18
+            ],
+            [
+              "completed",
+              7
+            ]
+          ]
+        },
+        {
+          "name": "intent",
+          "filled": 25,
+          "rate": 1.0,
+          "distinct": 2,
+          "top": [
+            [
+              "order",
+              24
+            ],
+            [
+              "request",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "medication_code",
+          "filled": 25,
+          "rate": 1.0,
+          "distinct": 4,
+          "top": [
+            [
+              "rx-lisin",
+              8
+            ],
+            [
+              "rx-albu",
+              7
+            ],
+            [
+              "rx-metf",
+              6
+            ]
+          ]
+        },
+        {
+          "name": "medication_system",
+          "filled": 24,
+          "rate": 0.96,
+          "distinct": 1,
+          "top": [
+            [
+              "http://example.org/codes/sample-rx",
+              24
+            ]
+          ]
+        },
+        {
+          "name": "medication",
+          "filled": 25,
+          "rate": 1.0,
+          "distinct": 4,
+          "top": [
+            [
+              "Lisinopril 10 mg tablet",
+              8
+            ],
+            [
+              "Albuterol inhaler",
+              7
+            ],
+            [
+              "Metformin 500 mg tablet",
+              6
+            ]
+          ]
+        },
+        {
+          "name": "patient_id",
+          "filled": 25,
+          "rate": 1.0,
+          "distinct": 25,
+          "top": [
+            [
+              "p003",
+              1
+            ],
+            [
+              "p004",
+              1
+            ],
+            [
+              "p005",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "encounter_id",
+          "filled": 0,
+          "rate": 0.0,
+          "distinct": 0,
+          "top": []
+        },
+        {
+          "name": "requester_id",
+          "filled": 24,
+          "rate": 0.96,
+          "distinct": 9,
+          "top": [
+            [
+              "pr2",
+              6
+            ],
+            [
+              "pr5",
+              5
+            ],
+            [
+              "pr6",
+              5
+            ]
+          ]
+        },
+        {
+          "name": "authored",
+          "filled": 25,
+          "rate": 1.0,
+          "distinct": 25,
+          "top": [
+            [
+              "2026-01-11T00:00:00Z",
+              1
+            ],
+            [
+              "2026-01-18T00:00:00Z",
+              1
+            ],
+            [
+              "2026-01-20T00:00:00Z",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "dose_text",
+          "filled": 25,
+          "rate": 1.0,
+          "distinct": 3,
+          "top": [
+            [
+              "1 tablet daily",
+              10
+            ],
+            [
+              "1 tablet twice daily",
+              9
+            ],
+            [
+              "2 puffs as needed",
+              6
+            ]
+          ]
+        }
+      ],
+      "codes": [
+        {
+          "system": "http://example.org/codes/sample-rx",
+          "code": "rx-lisin",
+          "display": "Lisinopril 10 mg tablet",
+          "count": 8
+        },
+        {
+          "system": "http://example.org/codes/sample-rx",
+          "code": "rx-albu",
+          "display": "Albuterol inhaler",
+          "count": 7
+        },
+        {
+          "system": "http://example.org/codes/sample-rx",
+          "code": "rx-metf",
+          "display": "Metformin 500 mg tablet",
+          "count": 6
+        },
+        {
+          "system": "(no system)",
+          "code": "rx-amlo",
+          "display": "Amlodipine 5 mg tablet",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "view": "practitioners",
+      "resource": "Practitioner",
+      "rows": 6,
+      "columns": [
+        {
+          "name": "id",
+          "filled": 6,
+          "rate": 1.0,
+          "distinct": 6,
+          "top": [
+            [
+              "pr1",
+              1
+            ],
+            [
+              "pr2",
+              1
+            ],
+            [
+              "pr3",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "family",
+          "filled": 6,
+          "rate": 1.0,
+          "distinct": 2,
+          "top": [
+            [
+              "Fakedoc",
+              4
+            ],
+            [
+              "Samplemd",
+              2
+            ]
+          ]
+        },
+        {
+          "name": "given",
+          "filled": 6,
+          "rate": 1.0,
+          "distinct": 5,
+          "top": [
+            [
+              "Oscar",
+              2
+            ],
+            [
+              "Gamma",
+              1
+            ],
+            [
+              "Lima",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "active",
+          "filled": 6,
+          "rate": 1.0,
+          "distinct": 1,
+          "top": [
+            [
+              "true",
+              6
+            ]
+          ]
+        },
+        {
+          "name": "qualification",
+          "filled": 6,
+          "rate": 1.0,
+          "distinct": 3,
+          "top": [
+            [
+              "MD",
+              3
+            ],
+            [
+              "RN",
+              2
+            ],
+            [
+              "NP",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "practitioner_no",
+          "filled": 6,
+          "rate": 1.0,
+          "distinct": 6,
+          "top": [
+            [
+              "PR-101",
+              1
+            ],
+            [
+              "PR-102",
+              1
+            ],
+            [
+              "PR-103",
+              1
+            ]
+          ]
+        }
+      ],
+      "codes": [
+        {
+          "system": "http://example.org/codes/qualification",
+          "code": "MD",
+          "display": "",
+          "count": 3
+        },
+        {
+          "system": "http://example.org/codes/qualification",
+          "code": "RN",
+          "display": "",
+          "count": 2
+        },
+        {
+          "system": "http://example.org/codes/qualification",
+          "code": "NP",
+          "display": "",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "view": "organizations",
+      "resource": "Organization",
+      "rows": 3,
+      "columns": [
+        {
+          "name": "id",
+          "filled": 3,
+          "rate": 1.0,
+          "distinct": 3,
+          "top": [
+            [
+              "org1",
+              1
+            ],
+            [
+              "org2",
+              1
+            ],
+            [
+              "org3",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "name",
+          "filled": 3,
+          "rate": 1.0,
+          "distinct": 3,
+          "top": [
+            [
+              "Fictional Valley Hospital",
+              1
+            ],
+            [
+              "Imaginary Lakes Clinic",
+              1
+            ],
+            [
+              "Sample Ridge Health",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "type_code",
+          "filled": 3,
+          "rate": 1.0,
+          "distinct": 2,
+          "top": [
+            [
+              "clinic",
+              2
+            ],
+            [
+              "hosp",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "active",
+          "filled": 3,
+          "rate": 1.0,
+          "distinct": 1,
+          "top": [
+            [
+              "true",
+              3
+            ]
+          ]
+        },
+        {
+          "name": "city",
+          "filled": 3,
+          "rate": 1.0,
+          "distinct": 3,
+          "top": [
+            [
+              "Demoburg",
+              1
+            ],
+            [
+              "Sampleton",
+              1
+            ],
+            [
+              "Testville",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "part_of",
+          "filled": 1,
+          "rate": 0.3333,
+          "distinct": 1,
+          "top": [
+            [
+              "org1",
+              1
+            ]
+          ]
+        },
+        {
+          "name": "org_no",
+          "filled": 3,
+          "rate": 1.0,
+          "distinct": 3,
+          "top": [
+            [
+              "ORG-0001",
+              1
+            ],
+            [
+              "ORG-0002",
+              1
+            ],
+            [
+              "ORG-0003",
+              1
+            ]
+          ]
+        }
+      ],
+      "codes": [
+        {
+          "system": "http://example.org/codes/org-type",
+          "code": "clinic",
+          "display": "",
+          "count": 2
+        },
+        {
+          "system": "http://example.org/codes/org-type",
+          "code": "hosp",
+          "display": "",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "file": "Condition.ndjson",
+      "where": "line 5",
+      "resource": "",
+      "id": "",
+      "rule": "FF001",
+      "severity": "error",
+      "path": "",
+      "text": "not valid JSON at line 1 column 60"
+    },
+    {
+      "file": "truncated.json",
+      "where": "",
+      "resource": "",
+      "id": "",
+      "rule": "FF001",
+      "severity": "error",
+      "path": "",
+      "text": "not valid JSON at line 123 column 1"
+    },
+    {
+      "file": "Condition.ndjson",
+      "where": "line 21",
+      "resource": "Condition",
+      "id": "",
+      "rule": "FF002",
+      "severity": "error",
+      "path": "Condition.id",
+      "text": "Condition has no id"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 17",
+      "resource": "Observation",
+      "id": "",
+      "rule": "FF002",
+      "severity": "error",
+      "path": "Observation.id",
+      "text": "Observation has no id"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 207",
+      "resource": "Observation",
+      "id": "o0105",
+      "rule": "FF003",
+      "severity": "error",
+      "path": "Observation.id",
+      "text": "Observation id 'o0105' is already used at Observation.ndjson line 105"
+    },
+    {
+      "file": "clinic.json",
+      "where": "entry[23]",
+      "resource": "Patient",
+      "id": "p015",
+      "rule": "FF003",
+      "severity": "error",
+      "path": "Patient.id",
+      "text": "Patient id 'p015' is already used at Patient.ndjson line 21"
+    },
+    {
+      "file": "clinic.json",
+      "where": "entry[27]",
+      "resource": "Patient",
+      "id": "p025",
+      "rule": "FF003",
+      "severity": "error",
+      "path": "Patient.id",
+      "text": "Patient id 'p025' is already used at Patient.ndjson line 7"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 208",
+      "resource": "Observatoin",
+      "id": "ox01",
+      "rule": "FF004",
+      "severity": "error",
+      "path": "Observatoin.resourceType",
+      "text": "resourceType 'Observatoin' is not a FHIR R4 resource type"
+    },
+    {
+      "file": "clinic.json",
+      "where": "entry[53]",
+      "resource": "Patiant",
+      "id": "px01",
+      "rule": "FF004",
+      "severity": "error",
+      "path": "Patiant.resourceType",
+      "text": "resourceType 'Patiant' is not a FHIR R4 resource type"
+    },
+    {
+      "file": "Encounter.ndjson",
+      "where": "line 28",
+      "resource": "Encounter",
+      "id": "e0029",
+      "rule": "FF005",
+      "severity": "error",
+      "path": "Encounter.subject.reference",
+      "text": "reference 'Patient/p999' does not resolve"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 177",
+      "resource": "Observation",
+      "id": "o0177",
+      "rule": "FF005",
+      "severity": "error",
+      "path": "Observation.encounter.reference",
+      "text": "reference 'Encounter/e9999' does not resolve"
+    },
+    {
+      "file": "clinic.json",
+      "where": "entry[50]",
+      "resource": "MedicationRequest",
+      "id": "m0023",
+      "rule": "FF005",
+      "severity": "error",
+      "path": "MedicationRequest.requester.reference",
+      "text": "reference 'Practitioner/pr99' does not resolve"
+    },
+    {
+      "file": "transaction.json",
+      "where": "entry[4]",
+      "resource": "Condition",
+      "id": "e23fbd32-58a6-4340-802a-d0ab8afdb592",
+      "rule": "FF005",
+      "severity": "error",
+      "path": "Condition.encounter.reference",
+      "text": "reference 'urn:uuid:6100b0ff-0e53-468a-b057-6daf440ac07c' does not resolve"
+    },
+    {
+      "file": "Encounter.ndjson",
+      "where": "line 47",
+      "resource": "Encounter",
+      "id": "e0048",
+      "rule": "FF006",
+      "severity": "error",
+      "path": "Encounter.subject",
+      "text": "Encounter.subject is missing"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 38",
+      "resource": "Observation",
+      "id": "o0038",
+      "rule": "FF006",
+      "severity": "error",
+      "path": "Observation.status",
+      "text": "Observation.status is missing"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 46",
+      "resource": "Observation",
+      "id": "o0046",
+      "rule": "FF006",
+      "severity": "error",
+      "path": "Observation.code",
+      "text": "Observation.code is missing"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 154",
+      "resource": "Observation",
+      "id": "o0154",
+      "rule": "FF006",
+      "severity": "error",
+      "path": "Observation.subject",
+      "text": "Observation.subject is missing"
+    },
+    {
+      "file": "Patient.ndjson",
+      "where": "line 6",
+      "resource": "Patient",
+      "id": "p024",
+      "rule": "FF006",
+      "severity": "error",
+      "path": "Patient.birthDate",
+      "text": "Patient.birthDate is missing"
+    },
+    {
+      "file": "Condition.ndjson",
+      "where": "line 20",
+      "resource": "Condition",
+      "id": "c0019",
+      "rule": "FF007",
+      "severity": "error",
+      "path": "Condition.onsetDateTime",
+      "text": "'March 2024' is not a valid FHIR dateTime"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 70",
+      "resource": "Observation",
+      "id": "o0070",
+      "rule": "FF007",
+      "severity": "error",
+      "path": "Observation.effectiveDateTime",
+      "text": "'2026-03-04 10:00' is not a valid FHIR dateTime"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 193",
+      "resource": "Observation",
+      "id": "o0193",
+      "rule": "FF007",
+      "severity": "error",
+      "path": "Observation.issued",
+      "text": "'2026-02-01T10:00:00' is not a valid FHIR instant"
+    },
+    {
+      "file": "Patient.ndjson",
+      "where": "line 17",
+      "resource": "Patient",
+      "id": "p035",
+      "rule": "FF007",
+      "severity": "error",
+      "path": "Patient.birthDate",
+      "text": "'03/14/1985' is not a valid FHIR date"
+    },
+    {
+      "file": "Encounter.ndjson",
+      "where": "line 66",
+      "resource": "Encounter",
+      "id": "e0067",
+      "rule": "FF008",
+      "severity": "error",
+      "path": "Encounter.period.start",
+      "text": "'2026-13-02T08:00:00Z' is the right shape but not a real dateTime"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 113",
+      "resource": "Observation",
+      "id": "o0113",
+      "rule": "FF008",
+      "severity": "error",
+      "path": "Observation.effectiveDateTime",
+      "text": "'2026-04-31T09:00:00Z' is the right shape but not a real dateTime"
+    },
+    {
+      "file": "Patient.ndjson",
+      "where": "line 16",
+      "resource": "Patient",
+      "id": "p034",
+      "rule": "FF008",
+      "severity": "error",
+      "path": "Patient.birthDate",
+      "text": "'1990-02-30' is the right shape but not a real date"
+    },
+    {
+      "file": "Condition.ndjson",
+      "where": "line 7",
+      "resource": "Condition",
+      "id": "c0006",
+      "rule": "FF009",
+      "severity": "warning",
+      "path": "Condition.code.coding[0].system",
+      "text": "coding has no system"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 31",
+      "resource": "Observation",
+      "id": "o0031",
+      "rule": "FF009",
+      "severity": "warning",
+      "path": "Observation.code.coding[0].system",
+      "text": "coding has no system"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 137",
+      "resource": "Observation",
+      "id": "o0137",
+      "rule": "FF009",
+      "severity": "warning",
+      "path": "Observation.code.coding[0].system",
+      "text": "coding has no system"
+    },
+    {
+      "file": "clinic.json",
+      "where": "entry[46]",
+      "resource": "MedicationRequest",
+      "id": "m0019",
+      "rule": "FF009",
+      "severity": "warning",
+      "path": "MedicationRequest.medicationCodeableConcept.coding[0].system",
+      "text": "coding has no system"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 16",
+      "resource": "Observation",
+      "id": "o0016",
+      "rule": "FF010",
+      "severity": "warning",
+      "path": "Observation.valueQuantity.unit",
+      "text": "valueQuantity has a value but no unit"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 54",
+      "resource": "Observation",
+      "id": "o0054",
+      "rule": "FF010",
+      "severity": "warning",
+      "path": "Observation.valueQuantity.unit",
+      "text": "valueQuantity has a value but no unit"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 176",
+      "resource": "Observation",
+      "id": "o0176",
+      "rule": "FF010",
+      "severity": "warning",
+      "path": "Observation.valueQuantity.unit",
+      "text": "valueQuantity has a value but no unit"
+    },
+    {
+      "file": "Condition.ndjson",
+      "where": "line 22",
+      "resource": "Condition",
+      "id": "c0021",
+      "rule": "FF011",
+      "severity": "error",
+      "path": "Condition.clinicalStatus.coding[0].code",
+      "text": "'ongoing' is not one of active, recurrence, relapse, inactive, remission, resolved"
+    },
+    {
+      "file": "Encounter.ndjson",
+      "where": "line 14",
+      "resource": "Encounter",
+      "id": "e0014",
+      "rule": "FF011",
+      "severity": "error",
+      "path": "Encounter.status",
+      "text": "'completed' is not one of planned, arrived, triaged, in-progress, onleave, finished, cancelled, entered-in-error, unknown"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 146",
+      "resource": "Observation",
+      "id": "o0146",
+      "rule": "FF011",
+      "severity": "error",
+      "path": "Observation.status",
+      "text": "'done' is not one of registered, preliminary, final, amended, corrected, cancelled, entered-in-error, unknown"
+    },
+    {
+      "file": "clinic.json",
+      "where": "entry[17]",
+      "resource": "Patient",
+      "id": "p009",
+      "rule": "FF011",
+      "severity": "error",
+      "path": "Patient.gender",
+      "text": "'M' is not one of male, female, other, unknown"
+    },
+    {
+      "file": "clinic.json",
+      "where": "entry[48]",
+      "resource": "MedicationRequest",
+      "id": "m0021",
+      "rule": "FF011",
+      "severity": "error",
+      "path": "MedicationRequest.intent",
+      "text": "'request' is not one of proposal, plan, order, original-order, reflex-order, filler-order, instance-order, option"
+    },
+    {
+      "file": "Encounter.ndjson",
+      "where": "line 20",
+      "resource": "Encounter",
+      "id": "e0020",
+      "rule": "FF012",
+      "severity": "error",
+      "path": "Encounter.period.end",
+      "text": "period ends 2026-07-10T12:00:00Z before it starts 2026-07-10T14:00:00Z"
+    },
+    {
+      "file": "Encounter.ndjson",
+      "where": "line 43",
+      "resource": "Encounter",
+      "id": "e0044",
+      "rule": "FF012",
+      "severity": "error",
+      "path": "Encounter.period.end",
+      "text": "period ends 2026-08-31T05:00:00Z before it starts 2026-08-31T07:00:00Z"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 22",
+      "resource": "Observation",
+      "id": "o0022",
+      "rule": "FF013",
+      "severity": "error",
+      "path": "Observation.effectiveDateTime",
+      "text": "effective 1980-09-07 is before Patient/p005 was born (1981-02-23)"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 28",
+      "resource": "Observation",
+      "id": "o0028",
+      "rule": "FF013",
+      "severity": "error",
+      "path": "Observation.effectiveDateTime",
+      "text": "effective 1980-06-09 is before Patient/p005 was born (1981-02-23)"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 43",
+      "resource": "Observation",
+      "id": "o0043",
+      "rule": "FF013",
+      "severity": "error",
+      "path": "Observation.effectiveDateTime",
+      "text": "effective 1949-09-29 is before Patient/p008 was born (1950-08-17)"
+    },
+    {
+      "file": "Encounter.ndjson",
+      "where": "line 70",
+      "resource": "Encounter",
+      "id": "e0071",
+      "rule": "FF014",
+      "severity": "warning",
+      "path": "Encounter.period.start",
+      "text": "encounter starts after Patient/p101 died (2026-02-01T00:00:00Z)"
+    },
+    {
+      "file": "Encounter.ndjson",
+      "where": "line 72",
+      "resource": "Encounter",
+      "id": "e0073",
+      "rule": "FF014",
+      "severity": "warning",
+      "path": "Encounter.period.start",
+      "text": "encounter starts after Patient/p102 died (2026-02-10T00:00:00Z)"
+    },
+    {
+      "file": "Patient.ndjson",
+      "where": "line 5",
+      "resource": "Patient",
+      "id": "p023",
+      "rule": "FF015",
+      "severity": "warning",
+      "path": "Patient.favouriteColor",
+      "text": "Patient.favouriteColor appears in 3 resources but view 'patients' does not map it"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 2",
+      "resource": "Observation",
+      "id": "o0002",
+      "rule": "FF015",
+      "severity": "warning",
+      "path": "Observation.deviceNote",
+      "text": "Observation.deviceNote appears in 2 resources but view 'observations' does not map it"
+    },
+    {
+      "file": "Encounter.ndjson",
+      "where": "line 73",
+      "resource": "Observation",
+      "id": "o0199",
+      "rule": "FF016",
+      "severity": "warning",
+      "path": "Observation.resourceType",
+      "text": "Encounter.ndjson should hold Encounter lines but this one is Observation"
+    },
+    {
+      "file": "Observation.ndjson",
+      "where": "line 206",
+      "resource": "Encounter",
+      "id": "e0022",
+      "rule": "FF016",
+      "severity": "warning",
+      "path": "Encounter.resourceType",
+      "text": "Observation.ndjson should hold Observation lines but this one is Encounter"
+    }
+  ]
+}

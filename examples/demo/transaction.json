@@ -1,0 +1,124 @@
+{
+  "resourceType": "Bundle",
+  "type": "transaction",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:ef8bf7ff-3065-4cdb-9768-00162decc00a",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "family": "Demosubject",
+            "given": [
+              "Zulu"
+            ]
+          }
+        ],
+        "gender": "female",
+        "birthDate": "1988-04-02"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:10ddc4c8-0419-4cc4-b8ba-1e37c9565463",
+      "resource": {
+        "resourceType": "Patient",
+        "name": [
+          {
+            "family": "Fakefamily",
+            "given": [
+              "Yankee"
+            ]
+          }
+        ],
+        "gender": "male",
+        "birthDate": "1971-11-23"
+      },
+      "request": {
+        "method": "POST",
+        "url": "Patient"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:a246c5ce-6c4f-4940-bb46-a28b86638625",
+      "resource": {
+        "resourceType": "Encounter",
+        "status": "finished",
+        "class": {
+          "system": "http://example.org/codes/encounter-class",
+          "code": "AMB"
+        },
+        "subject": {
+          "reference": "urn:uuid:ef8bf7ff-3065-4cdb-9768-00162decc00a"
+        },
+        "period": {
+          "start": "2026-06-01T09:00:00Z",
+          "end": "2026-06-01T09:40:00Z"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Encounter"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:f46742ee-2cd6-4b0e-be4c-42396a4b1c08",
+      "resource": {
+        "resourceType": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-obs",
+              "code": "2951-2",
+              "display": "Sodium"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:ef8bf7ff-3065-4cdb-9768-00162decc00a"
+        },
+        "encounter": {
+          "reference": "urn:uuid:a246c5ce-6c4f-4940-bb46-a28b86638625"
+        },
+        "effectiveDateTime": "2026-06-01T09:10:00Z",
+        "valueQuantity": {
+          "value": 139,
+          "unit": "mmol/L"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Observation"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:e23fbd32-58a6-4340-802a-d0ab8afdb592",
+      "resource": {
+        "resourceType": "Condition",
+        "code": {
+          "coding": [
+            {
+              "system": "http://example.org/codes/sample-condition",
+              "code": "c-htn",
+              "display": "Hypertension"
+            }
+          ]
+        },
+        "subject": {
+          "reference": "urn:uuid:10ddc4c8-0419-4cc4-b8ba-1e37c9565463"
+        },
+        "encounter": {
+          "reference": "urn:uuid:6100b0ff-0e53-468a-b057-6daf440ac07c"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "url": "Condition"
+      }
+    }
+  ]
+}

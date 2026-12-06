@@ -1,0 +1,7 @@
+id,family,given,active,qualification,practitioner_no,source
+pr1,Samplemd,Oscar,true,MD,PR-101,clinic.json#entry[3]
+pr2,Fakedoc,Papa,true,MD,PR-102,clinic.json#entry[4]
+pr3,Fakedoc,Mike,true,RN,PR-103,clinic.json#entry[5]
+pr4,Samplemd,Lima,true,NP,PR-104,clinic.json#entry[6]
+pr5,Fakedoc,Oscar,true,MD,PR-105,clinic.json#entry[7]
+pr6,Fakedoc,Gamma,true,RN,PR-106,clinic.json#entry[8]

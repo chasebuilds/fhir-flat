@@ -1,0 +1,49 @@
+file,where,resource,id,rule,severity,path,text
+Condition.ndjson,line 5,,,FF001,error,,not valid JSON at line 1 column 60
+truncated.json,,,,FF001,error,,not valid JSON at line 123 column 1
+Condition.ndjson,line 21,Condition,,FF002,error,Condition.id,Condition has no id
+Observation.ndjson,line 17,Observation,,FF002,error,Observation.id,Observation has no id
+Observation.ndjson,line 207,Observation,o0105,FF003,error,Observation.id,Observation id 'o0105' is already used at Observation.ndjson line 105
+clinic.json,entry[23],Patient,p015,FF003,error,Patient.id,Patient id 'p015' is already used at Patient.ndjson line 21
+clinic.json,entry[27],Patient,p025,FF003,error,Patient.id,Patient id 'p025' is already used at Patient.ndjson line 7
+Observation.ndjson,line 208,Observatoin,ox01,FF004,error,Observatoin.resourceType,resourceType 'Observatoin' is not a FHIR R4 resource type
+clinic.json,entry[53],Patiant,px01,FF004,error,Patiant.resourceType,resourceType 'Patiant' is not a FHIR R4 resource type
+Encounter.ndjson,line 28,Encounter,e0029,FF005,error,Encounter.subject.reference,reference 'Patient/p999' does not resolve
+Observation.ndjson,line 177,Observation,o0177,FF005,error,Observation.encounter.reference,reference 'Encounter/e9999' does not resolve
+clinic.json,entry[50],MedicationRequest,m0023,FF005,error,MedicationRequest.requester.reference,reference 'Practitioner/pr99' does not resolve
+transaction.json,entry[4],Condition,e23fbd32-58a6-4340-802a-d0ab8afdb592,FF005,error,Condition.encounter.reference,reference 'urn:uuid:6100b0ff-0e53-468a-b057-6daf440ac07c' does not resolve
+Encounter.ndjson,line 47,Encounter,e0048,FF006,error,Encounter.subject,Encounter.subject is missing
+Observation.ndjson,line 38,Observation,o0038,FF006,error,Observation.status,Observation.status is missing
+Observation.ndjson,line 46,Observation,o0046,FF006,error,Observation.code,Observation.code is missing
+Observation.ndjson,line 154,Observation,o0154,FF006,error,Observation.subject,Observation.subject is missing
+Patient.ndjson,line 6,Patient,p024,FF006,error,Patient.birthDate,Patient.birthDate is missing
+Condition.ndjson,line 20,Condition,c0019,FF007,error,Condition.onsetDateTime,'March 2024' is not a valid FHIR dateTime
+Observation.ndjson,line 70,Observation,o0070,FF007,error,Observation.effectiveDateTime,'2026-03-04 10:00' is not a valid FHIR dateTime
+Observation.ndjson,line 193,Observation,o0193,FF007,error,Observation.issued,'2026-02-01T10:00:00' is not a valid FHIR instant
+Patient.ndjson,line 17,Patient,p035,FF007,error,Patient.birthDate,'03/14/1985' is not a valid FHIR date
+Encounter.ndjson,line 66,Encounter,e0067,FF008,error,Encounter.period.start,'2026-13-02T08:00:00Z' is the right shape but not a real dateTime
+Observation.ndjson,line 113,Observation,o0113,FF008,error,Observation.effectiveDateTime,'2026-04-31T09:00:00Z' is the right shape but not a real dateTime
+Patient.ndjson,line 16,Patient,p034,FF008,error,Patient.birthDate,'1990-02-30' is the right shape but not a real date
+Condition.ndjson,line 7,Condition,c0006,FF009,warning,Condition.code.coding[0].system,coding has no system
+Observation.ndjson,line 31,Observation,o0031,FF009,warning,Observation.code.coding[0].system,coding has no system
+Observation.ndjson,line 137,Observation,o0137,FF009,warning,Observation.code.coding[0].system,coding has no system
+clinic.json,entry[46],MedicationRequest,m0019,FF009,warning,MedicationRequest.medicationCodeableConcept.coding[0].system,coding has no system
+Observation.ndjson,line 16,Observation,o0016,FF010,warning,Observation.valueQuantity.unit,valueQuantity has a value but no unit
+Observation.ndjson,line 54,Observation,o0054,FF010,warning,Observation.valueQuantity.unit,valueQuantity has a value but no unit
+Observation.ndjson,line 176,Observation,o0176,FF010,warning,Observation.valueQuantity.unit,valueQuantity has a value but no unit
+Condition.ndjson,line 22,Condition,c0021,FF011,error,Condition.clinicalStatus.coding[0].code,"'ongoing' is not one of active, recurrence, relapse, inactive, remission, resolved"
+Encounter.ndjson,line 14,Encounter,e0014,FF011,error,Encounter.status,"'completed' is not one of planned, arrived, triaged, in-progress, onleave, finished, cancelled, entered-in-error, unknown"
+Observation.ndjson,line 146,Observation,o0146,FF011,error,Observation.status,"'done' is not one of registered, preliminary, final, amended, corrected, cancelled, entered-in-error, unknown"
+clinic.json,entry[17],Patient,p009,FF011,error,Patient.gender,"'M' is not one of male, female, other, unknown"
+clinic.json,entry[48],MedicationRequest,m0021,FF011,error,MedicationRequest.intent,"'request' is not one of proposal, plan, order, original-order, reflex-order, filler-order, instance-order, option"
+Encounter.ndjson,line 20,Encounter,e0020,FF012,error,Encounter.period.end,period ends 2026-07-10T12:00:00Z before it starts 2026-07-10T14:00:00Z
+Encounter.ndjson,line 43,Encounter,e0044,FF012,error,Encounter.period.end,period ends 2026-08-31T05:00:00Z before it starts 2026-08-31T07:00:00Z
+Observation.ndjson,line 22,Observation,o0022,FF013,error,Observation.effectiveDateTime,effective 1980-09-07 is before Patient/p005 was born (1981-02-23)
+Observation.ndjson,line 28,Observation,o0028,FF013,error,Observation.effectiveDateTime,effective 1980-06-09 is before Patient/p005 was born (1981-02-23)
+Observation.ndjson,line 43,Observation,o0043,FF013,error,Observation.effectiveDateTime,effective 1949-09-29 is before Patient/p008 was born (1950-08-17)
+Encounter.ndjson,line 70,Encounter,e0071,FF014,warning,Encounter.period.start,encounter starts after Patient/p101 died (2026-02-01T00:00:00Z)
+Encounter.ndjson,line 72,Encounter,e0073,FF014,warning,Encounter.period.start,encounter starts after Patient/p102 died (2026-02-10T00:00:00Z)
+Patient.ndjson,line 5,Patient,p023,FF015,warning,Patient.favouriteColor,Patient.favouriteColor appears in 3 resources but view 'patients' does not map it
+Observation.ndjson,line 2,Observation,o0002,FF015,warning,Observation.deviceNote,Observation.deviceNote appears in 2 resources but view 'observations' does not map it
+Encounter.ndjson,line 73,Observation,o0199,FF016,warning,Observation.resourceType,Encounter.ndjson should hold Encounter lines but this one is Observation
+Observation.ndjson,line 206,Encounter,e0022,FF016,warning,Encounter.resourceType,Observation.ndjson should hold Observation lines but this one is Encounter

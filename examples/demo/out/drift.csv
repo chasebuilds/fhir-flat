@@ -1,0 +1,3 @@
+view,path,resources,first_file,first_where
+patients,Patient.favouriteColor,3,Patient.ndjson,line 5
+observations,Observation.deviceNote,2,Observation.ndjson,line 2

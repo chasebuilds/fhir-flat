@@ -1,0 +1,209 @@
+id,status,category,code,code_system,display,patient_id,encounter_id,effective,issued,value_number,value_unit,value_string,value_code,interpretation,ref_low,ref_high,performer_id,source
+o0199,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p035,e0067,2026-03-17T10:10:00Z,2026-03-17T11:10:00Z,105.1,mg/dL,,,N,70,110,pr3,Encounter.ndjson#line 73
+o0001,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p001,e0001,2026-04-17T15:40:00Z,2026-04-17T16:40:00Z,118.7,mmHg,,,N,90,130,pr5,Observation.ndjson#line 1
+o0002,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p001,e0001,2026-04-17T15:40:00Z,2026-04-17T16:40:00Z,154.9,mmHg,,,H,90,130,pr2,Observation.ndjson#line 2
+o0003,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p001,e0001,2026-04-17T15:40:00Z,2026-04-17T16:40:00Z,1.3,mg/dL,,,N,0.6,1.3,pr5,Observation.ndjson#line 3
+o0004,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p001,e0001,2026-04-17T15:40:00Z,2026-04-17T16:40:00Z,4.5,mmol/L,,,N,3.5,5.1,pr1,Observation.ndjson#line 4
+o0005,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p002,e0002,2026-05-15T16:10:00Z,2026-05-15T17:10:00Z,,,negative,,,,,pr4,Observation.ndjson#line 5
+o0006,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p002,e0002,2026-05-15T16:10:00Z,2026-05-15T17:10:00Z,,,negative,,,,,pr4,Observation.ndjson#line 6
+o0007,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p003,e0003,2026-07-23T17:40:00Z,2026-07-23T18:40:00Z,118.9,mmol/L,,,L,135,145,pr1,Observation.ndjson#line 7
+o0008,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p003,e0003,2026-07-23T17:40:00Z,2026-07-23T18:40:00Z,93.8,beats/min,,,N,60,100,pr5,Observation.ndjson#line 8
+o0009,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p003,e0003,2026-07-23T17:40:00Z,2026-07-23T18:40:00Z,,,negative,,,,,pr5,Observation.ndjson#line 9
+o0010,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p003,e0003,2026-07-23T17:40:00Z,2026-07-23T18:40:00Z,97.9,mg/dL,,,N,70,110,pr4,Observation.ndjson#line 10
+o0011,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p003,e0004,2026-07-23T10:40:00Z,2026-07-23T11:40:00Z,,,positive,,,,,pr2,Observation.ndjson#line 11
+o0012,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p003,e0004,2026-07-23T10:40:00Z,2026-07-23T11:40:00Z,11.8,g/dL,,,L,12,16,pr6,Observation.ndjson#line 12
+o0013,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p003,e0004,2026-07-23T10:40:00Z,2026-07-23T11:40:00Z,1.3,mg/dL,,,N,0.6,1.3,pr2,Observation.ndjson#line 13
+o0014,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p003,e0004,2026-07-23T10:40:00Z,2026-07-23T11:40:00Z,66.9,mg/dL,,,L,70,110,pr3,Observation.ndjson#line 14
+o0015,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p004,e0005,2026-08-26T09:25:00Z,2026-08-26T10:25:00Z,152.2,mmol/L,,,H,135,145,pr2,Observation.ndjson#line 15
+o0016,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p004,e0005,2026-08-26T09:25:00Z,2026-08-26T10:25:00Z,6.1,,,,H,3.5,5.1,pr5,Observation.ndjson#line 16
+,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p004,e0005,2026-08-26T09:25:00Z,2026-08-26T10:25:00Z,17.8,g/dL,,,H,12,16,pr2,Observation.ndjson#line 17
+o0018,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p004,e0005,2026-08-26T09:25:00Z,2026-08-26T10:25:00Z,166.4,mmol/L,,,H,135,145,pr1,Observation.ndjson#line 18
+o0019,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p004,e0006,2026-07-12T08:55:00Z,2026-07-12T09:55:00Z,116.5,mmol/L,,,L,135,145,pr2,Observation.ndjson#line 19
+o0020,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p004,e0006,2026-07-12T08:55:00Z,2026-07-12T09:55:00Z,12.3,g/dL,,,N,12,16,pr3,Observation.ndjson#line 20
+o0021,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p005,e0007,2026-02-01T17:25:00Z,2026-02-01T18:25:00Z,,,negative,,,,,pr4,Observation.ndjson#line 21
+o0022,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p005,e0007,1980-09-07T00:00:00Z,2026-02-01T18:25:00Z,12.9,g/dL,,,N,12,16,pr5,Observation.ndjson#line 22
+o0023,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p005,e0007,2026-02-01T17:25:00Z,2026-02-01T18:25:00Z,1.3,mg/dL,,,N,0.6,1.3,pr3,Observation.ndjson#line 23
+o0024,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p005,e0008,2026-08-03T13:55:00Z,2026-08-03T14:55:00Z,,,negative,,,,,pr1,Observation.ndjson#line 24
+o0025,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p005,e0008,2026-08-03T13:55:00Z,2026-08-03T14:55:00Z,15.6,g/dL,,,N,12,16,pr2,Observation.ndjson#line 25
+o0026,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p005,e0008,2026-08-03T13:55:00Z,2026-08-03T14:55:00Z,40.1,Cel,,,H,36.1,37.8,pr5,Observation.ndjson#line 26
+o0027,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p005,e0008,2026-08-03T13:55:00Z,2026-08-03T14:55:00Z,30.6,Cel,,,L,36.1,37.8,pr4,Observation.ndjson#line 27
+o0028,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p005,e0009,1980-06-09T00:00:00Z,2026-03-07T08:55:00Z,37.1,Cel,,,N,36.1,37.8,pr5,Observation.ndjson#line 28
+o0029,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p005,e0009,2026-03-07T07:55:00Z,2026-03-07T08:55:00Z,56.7,beats/min,,,L,60,100,pr1,Observation.ndjson#line 29
+o0030,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p006,e0010,2026-02-11T11:40:00Z,2026-02-11T12:40:00Z,,,positive,,,,,pr4,Observation.ndjson#line 30
+o0031,final,vital-signs,8480-6,,Systolic BP,p006,e0010,2026-02-11T11:40:00Z,2026-02-11T12:40:00Z,103.4,mmHg,,,N,90,130,pr6,Observation.ndjson#line 31
+o0032,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p006,e0011,2026-05-31T15:25:00Z,2026-05-31T16:25:00Z,15.0,g/dL,,,N,12,16,pr6,Observation.ndjson#line 32
+o0033,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p006,e0011,2026-05-31T15:25:00Z,2026-05-31T16:25:00Z,4.6,mmol/L,,,N,3.5,5.1,pr1,Observation.ndjson#line 33
+o0034,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p007,e0012,2026-08-01T15:10:00Z,2026-08-01T16:10:00Z,18.5,g/dL,,,H,12,16,pr4,Observation.ndjson#line 34
+o0035,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p007,e0012,2026-08-01T15:10:00Z,2026-08-01T16:10:00Z,,,positive,,,,,pr6,Observation.ndjson#line 35
+o0036,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p007,e0012,2026-08-01T15:10:00Z,2026-08-01T16:10:00Z,81.3,mmHg,,,L,90,130,pr1,Observation.ndjson#line 36
+o0037,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p007,e0013,2026-05-01T09:25:00Z,2026-05-01T10:25:00Z,101.9,mmHg,,,N,90,130,pr2,Observation.ndjson#line 37
+o0038,,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p007,e0013,2026-05-01T09:25:00Z,2026-05-01T10:25:00Z,81.4,beats/min,,,N,60,100,pr2,Observation.ndjson#line 38
+o0039,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p007,e0013,2026-05-01T09:25:00Z,2026-05-01T10:25:00Z,43.6,Cel,,,H,36.1,37.8,pr5,Observation.ndjson#line 39
+o0040,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p007,e0013,2026-05-01T09:25:00Z,2026-05-01T10:25:00Z,0.6,mg/dL,,,N,0.6,1.3,pr3,Observation.ndjson#line 40
+o0041,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p008,e0014,2026-07-01T09:55:00Z,2026-07-01T10:55:00Z,11.8,g/dL,,,L,12,16,pr3,Observation.ndjson#line 41
+o0042,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p008,e0014,2026-07-01T09:55:00Z,2026-07-01T10:55:00Z,4.1,mmol/L,,,N,3.5,5.1,pr1,Observation.ndjson#line 42
+o0043,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p008,e0015,1949-09-29T00:00:00Z,2026-05-01T09:55:00Z,1.1,mg/dL,,,N,0.6,1.3,pr4,Observation.ndjson#line 43
+o0044,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p008,e0015,2026-05-01T08:55:00Z,2026-05-01T09:55:00Z,,,positive,,,,,pr3,Observation.ndjson#line 44
+o0045,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p009,e0016,2026-07-19T08:25:00Z,2026-07-19T09:25:00Z,0.6,mg/dL,,,N,0.6,1.3,pr2,Observation.ndjson#line 45
+o0046,final,laboratory,,,,p009,e0016,2026-07-19T08:25:00Z,2026-07-19T09:25:00Z,126.3,mmol/L,,,L,135,145,pr6,Observation.ndjson#line 46
+o0047,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p009,e0016,2026-07-19T08:25:00Z,2026-07-19T09:25:00Z,72.6,beats/min,,,N,60,100,pr3,Observation.ndjson#line 47
+o0048,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p009,e0016,2026-07-19T08:25:00Z,2026-07-19T09:25:00Z,107.3,mg/dL,,,N,70,110,pr2,Observation.ndjson#line 48
+o0049,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p009,e0017,2026-08-16T12:25:00Z,2026-08-16T13:25:00Z,10.8,g/dL,,,L,12,16,pr6,Observation.ndjson#line 49
+o0050,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p009,e0017,2026-08-16T12:25:00Z,2026-08-16T13:25:00Z,124.9,mmHg,,,N,90,130,pr3,Observation.ndjson#line 50
+o0051,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p009,e0017,2026-08-16T12:25:00Z,2026-08-16T13:25:00Z,144.7,mmol/L,,,N,135,145,pr3,Observation.ndjson#line 51
+o0052,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p010,e0018,2026-05-17T17:10:00Z,2026-05-17T18:10:00Z,13.9,g/dL,,,N,12,16,pr5,Observation.ndjson#line 52
+o0053,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p010,e0018,2026-05-17T17:10:00Z,2026-05-17T18:10:00Z,5.6,mmol/L,,,H,3.5,5.1,pr3,Observation.ndjson#line 53
+o0054,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p010,e0019,2026-05-09T09:25:00Z,2026-05-09T10:25:00Z,145.6,,,,H,90,130,pr4,Observation.ndjson#line 54
+o0055,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p010,e0019,2026-05-09T09:25:00Z,2026-05-09T10:25:00Z,,,positive,,,,,pr3,Observation.ndjson#line 55
+o0056,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p010,e0019,2026-05-09T09:25:00Z,2026-05-09T10:25:00Z,1.0,mg/dL,,,N,0.6,1.3,pr2,Observation.ndjson#line 56
+o0057,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p010,e0020,2026-07-10T14:10:00Z,2026-07-10T15:10:00Z,68.1,mg/dL,,,L,70,110,pr1,Observation.ndjson#line 57
+o0058,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p010,e0020,2026-07-10T14:10:00Z,2026-07-10T15:10:00Z,0.6,mg/dL,,,N,0.6,1.3,pr6,Observation.ndjson#line 58
+o0059,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p010,e0020,2026-07-10T14:10:00Z,2026-07-10T15:10:00Z,77.4,mg/dL,,,N,70,110,pr2,Observation.ndjson#line 59
+o0060,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p010,e0020,2026-07-10T14:10:00Z,2026-07-10T15:10:00Z,16.2,g/dL,,,H,12,16,pr1,Observation.ndjson#line 60
+o0061,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p011,e0021,2026-07-24T11:40:00Z,2026-07-24T12:40:00Z,16.4,g/dL,,,H,12,16,pr5,Observation.ndjson#line 61
+o0062,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p011,e0021,2026-07-24T11:40:00Z,2026-07-24T12:40:00Z,0.5,mg/dL,,,L,0.6,1.3,pr2,Observation.ndjson#line 62
+o0063,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p011,e0022,2026-02-25T09:40:00Z,2026-02-25T10:40:00Z,143.7,mmol/L,,,N,135,145,pr3,Observation.ndjson#line 63
+o0064,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p011,e0022,2026-02-25T09:40:00Z,2026-02-25T10:40:00Z,160.4,mmol/L,,,H,135,145,pr6,Observation.ndjson#line 64
+o0065,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p012,e0023,2026-03-13T15:40:00Z,2026-03-13T16:40:00Z,54.0,beats/min,,,L,60,100,pr3,Observation.ndjson#line 65
+o0066,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p012,e0023,2026-03-13T15:40:00Z,2026-03-13T16:40:00Z,130.5,mmHg,,,H,90,130,pr5,Observation.ndjson#line 66
+o0067,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p012,e0023,2026-03-13T15:40:00Z,2026-03-13T16:40:00Z,118.1,mg/dL,,,H,70,110,pr2,Observation.ndjson#line 67
+o0068,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p012,e0023,2026-03-13T15:40:00Z,2026-03-13T16:40:00Z,163.9,mmol/L,,,H,135,145,pr5,Observation.ndjson#line 68
+o0069,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p012,e0024,2026-08-06T11:40:00Z,2026-08-06T12:40:00Z,101.6,mg/dL,,,N,70,110,pr1,Observation.ndjson#line 69
+o0070,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p012,e0024,2026-03-04 10:00,2026-08-06T12:40:00Z,4.9,mmol/L,,,N,3.5,5.1,pr4,Observation.ndjson#line 70
+o0071,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p012,e0025,2026-02-04T14:25:00Z,2026-02-04T15:25:00Z,34.8,Cel,,,L,36.1,37.8,pr3,Observation.ndjson#line 71
+o0072,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p012,e0025,2026-02-04T14:25:00Z,2026-02-04T15:25:00Z,6.1,mmol/L,,,H,3.5,5.1,pr2,Observation.ndjson#line 72
+o0073,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p012,e0025,2026-02-04T14:25:00Z,2026-02-04T15:25:00Z,107.7,beats/min,,,H,60,100,pr6,Observation.ndjson#line 73
+o0074,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p012,e0025,2026-02-04T14:25:00Z,2026-02-04T15:25:00Z,112.3,mmHg,,,N,90,130,pr2,Observation.ndjson#line 74
+o0075,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p013,e0026,2026-07-28T13:40:00Z,2026-07-28T14:40:00Z,140.2,mmol/L,,,N,135,145,pr2,Observation.ndjson#line 75
+o0076,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p013,e0026,2026-07-28T13:40:00Z,2026-07-28T14:40:00Z,170.0,mmol/L,,,H,135,145,pr2,Observation.ndjson#line 76
+o0077,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p013,e0026,2026-07-28T13:40:00Z,2026-07-28T14:40:00Z,3.7,mmol/L,,,N,3.5,5.1,pr4,Observation.ndjson#line 77
+o0078,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p013,e0027,2026-09-02T09:55:00Z,2026-09-02T10:55:00Z,3.6,mmol/L,,,N,3.5,5.1,pr6,Observation.ndjson#line 78
+o0079,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p013,e0027,2026-09-02T09:55:00Z,2026-09-02T10:55:00Z,,,negative,,,,,pr5,Observation.ndjson#line 79
+o0080,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p013,e0027,2026-09-02T09:55:00Z,2026-09-02T10:55:00Z,70.8,mg/dL,,,N,70,110,pr5,Observation.ndjson#line 80
+o0081,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p014,e0028,2026-04-12T07:25:00Z,2026-04-12T08:25:00Z,45.2,Cel,,,H,36.1,37.8,pr5,Observation.ndjson#line 81
+o0082,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p014,e0028,2026-04-12T07:25:00Z,2026-04-12T08:25:00Z,33.8,Cel,,,L,36.1,37.8,pr2,Observation.ndjson#line 82
+o0083,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p015,e0029,2026-03-30T17:10:00Z,2026-03-30T18:10:00Z,31.7,Cel,,,L,36.1,37.8,pr4,Observation.ndjson#line 83
+o0084,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p015,e0029,2026-03-30T17:10:00Z,2026-03-30T18:10:00Z,84.8,beats/min,,,N,60,100,pr3,Observation.ndjson#line 84
+o0085,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p015,e0029,2026-03-30T17:10:00Z,2026-03-30T18:10:00Z,99.8,mg/dL,,,N,70,110,pr1,Observation.ndjson#line 85
+o0086,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p015,e0029,2026-03-30T17:10:00Z,2026-03-30T18:10:00Z,98.1,mg/dL,,,N,70,110,pr2,Observation.ndjson#line 86
+o0087,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p016,e0030,2026-06-13T08:55:00Z,2026-06-13T09:55:00Z,51.5,beats/min,,,L,60,100,pr6,Observation.ndjson#line 87
+o0088,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p016,e0030,2026-06-13T08:55:00Z,2026-06-13T09:55:00Z,,,positive,,,,,pr3,Observation.ndjson#line 88
+o0089,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p016,e0031,2026-06-23T14:40:00Z,2026-06-23T15:40:00Z,,,positive,,,,,pr2,Observation.ndjson#line 89
+o0090,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p016,e0031,2026-06-23T14:40:00Z,2026-06-23T15:40:00Z,16.7,g/dL,,,H,12,16,pr4,Observation.ndjson#line 90
+o0091,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p016,e0032,2026-04-18T14:10:00Z,2026-04-18T15:10:00Z,18.4,g/dL,,,H,12,16,pr4,Observation.ndjson#line 91
+o0092,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p016,e0032,2026-04-18T14:10:00Z,2026-04-18T15:10:00Z,,,positive,,,,,pr4,Observation.ndjson#line 92
+o0093,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p016,e0032,2026-04-18T14:10:00Z,2026-04-18T15:10:00Z,143.9,mmHg,,,H,90,130,pr1,Observation.ndjson#line 93
+o0094,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p016,e0032,2026-04-18T14:10:00Z,2026-04-18T15:10:00Z,4.5,mmol/L,,,N,3.5,5.1,pr2,Observation.ndjson#line 94
+o0095,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p017,e0033,2026-07-07T07:40:00Z,2026-07-07T08:40:00Z,110.6,mmol/L,,,L,135,145,pr2,Observation.ndjson#line 95
+o0096,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p017,e0033,2026-07-07T07:40:00Z,2026-07-07T08:40:00Z,15.3,g/dL,,,N,12,16,pr3,Observation.ndjson#line 96
+o0097,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p017,e0034,2026-07-01T14:40:00Z,2026-07-01T15:40:00Z,,,negative,,,,,pr3,Observation.ndjson#line 97
+o0098,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p017,e0034,2026-07-01T14:40:00Z,2026-07-01T15:40:00Z,108.3,mmol/L,,,L,135,145,pr1,Observation.ndjson#line 98
+o0099,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p017,e0034,2026-07-01T14:40:00Z,2026-07-01T15:40:00Z,6.1,mmol/L,,,H,3.5,5.1,pr3,Observation.ndjson#line 99
+o0100,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p017,e0035,2026-06-24T11:25:00Z,2026-06-24T12:25:00Z,130.5,mg/dL,,,H,70,110,pr1,Observation.ndjson#line 100
+o0101,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p017,e0035,2026-06-24T11:25:00Z,2026-06-24T12:25:00Z,14.5,g/dL,,,N,12,16,pr2,Observation.ndjson#line 101
+o0102,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p018,e0036,2026-04-23T15:25:00Z,2026-04-23T16:25:00Z,18.0,g/dL,,,H,12,16,pr1,Observation.ndjson#line 102
+o0103,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p018,e0036,2026-04-23T15:25:00Z,2026-04-23T16:25:00Z,,,negative,,,,,pr2,Observation.ndjson#line 103
+o0104,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p018,e0036,2026-04-23T15:25:00Z,2026-04-23T16:25:00Z,,,negative,,,,,pr4,Observation.ndjson#line 104
+o0105,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p018,e0036,2026-04-23T15:25:00Z,2026-04-23T16:25:00Z,60.9,mg/dL,,,L,70,110,pr6,Observation.ndjson#line 105
+o0106,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p019,e0037,2026-03-28T12:40:00Z,2026-03-28T13:40:00Z,114.4,beats/min,,,H,60,100,pr3,Observation.ndjson#line 106
+o0107,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p019,e0037,2026-03-28T12:40:00Z,2026-03-28T13:40:00Z,113.5,mg/dL,,,H,70,110,pr2,Observation.ndjson#line 107
+o0108,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p020,e0038,2026-05-11T08:55:00Z,2026-05-11T09:55:00Z,,,positive,,,,,pr6,Observation.ndjson#line 108
+o0109,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p020,e0038,2026-05-11T08:55:00Z,2026-05-11T09:55:00Z,1.4,mg/dL,,,H,0.6,1.3,pr1,Observation.ndjson#line 109
+o0110,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p020,e0038,2026-05-11T08:55:00Z,2026-05-11T09:55:00Z,,,negative,,,,,pr6,Observation.ndjson#line 110
+o0111,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p020,e0038,2026-05-11T08:55:00Z,2026-05-11T09:55:00Z,16.9,g/dL,,,H,12,16,pr5,Observation.ndjson#line 111
+o0112,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p020,e0039,2026-06-16T07:40:00Z,2026-06-16T08:40:00Z,163.1,mmol/L,,,H,135,145,pr5,Observation.ndjson#line 112
+o0113,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p020,e0039,2026-04-31T09:00:00Z,2026-06-16T08:40:00Z,0.8,mg/dL,,,N,0.6,1.3,pr1,Observation.ndjson#line 113
+o0114,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p020,e0039,2026-06-16T07:40:00Z,2026-06-16T08:40:00Z,104.1,beats/min,,,H,60,100,pr1,Observation.ndjson#line 114
+o0115,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p021,e0040,2026-08-27T09:25:00Z,2026-08-27T10:25:00Z,13.9,g/dL,,,N,12,16,pr2,Observation.ndjson#line 115
+o0116,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p021,e0040,2026-08-27T09:25:00Z,2026-08-27T10:25:00Z,144.8,mmHg,,,H,90,130,pr5,Observation.ndjson#line 116
+o0117,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p021,e0040,2026-08-27T09:25:00Z,2026-08-27T10:25:00Z,90.6,mg/dL,,,N,70,110,pr3,Observation.ndjson#line 117
+o0118,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p021,e0040,2026-08-27T09:25:00Z,2026-08-27T10:25:00Z,,,positive,,,,,pr1,Observation.ndjson#line 118
+o0119,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p021,e0041,2026-04-28T17:25:00Z,2026-04-28T18:25:00Z,133.3,mmol/L,,,L,135,145,pr6,Observation.ndjson#line 119
+o0120,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p021,e0041,2026-04-28T17:25:00Z,2026-04-28T18:25:00Z,102.7,mg/dL,,,N,70,110,pr3,Observation.ndjson#line 120
+o0121,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p021,e0042,2026-06-14T07:40:00Z,2026-06-14T08:40:00Z,92.1,beats/min,,,N,60,100,pr2,Observation.ndjson#line 121
+o0122,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p021,e0042,2026-06-14T07:40:00Z,2026-06-14T08:40:00Z,1.1,mg/dL,,,N,0.6,1.3,pr1,Observation.ndjson#line 122
+o0123,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p021,e0042,2026-06-14T07:40:00Z,2026-06-14T08:40:00Z,,,positive,,,,,pr3,Observation.ndjson#line 123
+o0124,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p021,e0042,2026-06-14T07:40:00Z,2026-06-14T08:40:00Z,102.0,mmHg,,,N,90,130,pr1,Observation.ndjson#line 124
+o0125,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p022,e0043,2026-01-12T12:40:00Z,2026-01-12T13:40:00Z,0.5,mg/dL,,,L,0.6,1.3,pr6,Observation.ndjson#line 125
+o0126,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p022,e0043,2026-01-12T12:40:00Z,2026-01-12T13:40:00Z,115.8,mmol/L,,,L,135,145,pr2,Observation.ndjson#line 126
+o0127,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p022,e0043,2026-01-12T12:40:00Z,2026-01-12T13:40:00Z,,,positive,,,,,pr4,Observation.ndjson#line 127
+o0128,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p022,e0043,2026-01-12T12:40:00Z,2026-01-12T13:40:00Z,5.2,mmol/L,,,H,3.5,5.1,pr5,Observation.ndjson#line 128
+o0129,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p023,e0044,2026-08-31T07:10:00Z,2026-08-31T08:10:00Z,38.0,Cel,,,H,36.1,37.8,pr3,Observation.ndjson#line 129
+o0130,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p023,e0044,2026-08-31T07:10:00Z,2026-08-31T08:10:00Z,166.9,mmol/L,,,H,135,145,pr1,Observation.ndjson#line 130
+o0131,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p023,e0044,2026-08-31T07:10:00Z,2026-08-31T08:10:00Z,139.6,mmol/L,,,N,135,145,pr2,Observation.ndjson#line 131
+o0132,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p023,e0044,2026-08-31T07:10:00Z,2026-08-31T08:10:00Z,4.0,mmol/L,,,N,3.5,5.1,pr4,Observation.ndjson#line 132
+o0133,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p023,e0045,2026-02-13T07:10:00Z,2026-02-13T08:10:00Z,100.8,beats/min,,,H,60,100,pr2,Observation.ndjson#line 133
+o0134,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p023,e0045,2026-02-13T07:10:00Z,2026-02-13T08:10:00Z,2.9,mmol/L,,,L,3.5,5.1,pr4,Observation.ndjson#line 134
+o0135,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p023,e0046,2026-07-24T10:55:00Z,2026-07-24T11:55:00Z,70.1,mg/dL,,,N,70,110,pr3,Observation.ndjson#line 135
+o0136,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p023,e0046,2026-07-24T10:55:00Z,2026-07-24T11:55:00Z,109.2,beats/min,,,H,60,100,pr4,Observation.ndjson#line 136
+o0137,final,survey,SCR-1,,Sample screening,p023,e0046,2026-07-24T10:55:00Z,2026-07-24T11:55:00Z,,,positive,,,,,pr6,Observation.ndjson#line 137
+o0138,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p023,e0046,2026-07-24T10:55:00Z,2026-07-24T11:55:00Z,0.8,mg/dL,,,N,0.6,1.3,pr4,Observation.ndjson#line 138
+o0139,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p024,e0047,2026-09-02T11:25:00Z,2026-09-02T12:25:00Z,38.4,Cel,,,H,36.1,37.8,pr4,Observation.ndjson#line 139
+o0140,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p024,e0047,2026-09-02T11:25:00Z,2026-09-02T12:25:00Z,149.2,mmol/L,,,H,135,145,pr1,Observation.ndjson#line 140
+o0141,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p024,e0047,2026-09-02T11:25:00Z,2026-09-02T12:25:00Z,129.8,mg/dL,,,H,70,110,pr2,Observation.ndjson#line 141
+o0142,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p024,e0048,2026-08-22T07:40:00Z,2026-08-22T08:40:00Z,33.0,Cel,,,L,36.1,37.8,pr1,Observation.ndjson#line 142
+o0143,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p024,e0048,2026-08-22T07:40:00Z,2026-08-22T08:40:00Z,9.9,g/dL,,,L,12,16,pr4,Observation.ndjson#line 143
+o0144,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p024,e0048,2026-08-22T07:40:00Z,2026-08-22T08:40:00Z,100.3,mmHg,,,N,90,130,pr2,Observation.ndjson#line 144
+o0145,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p025,e0049,2026-09-09T14:10:00Z,2026-09-09T15:10:00Z,154.2,mmol/L,,,H,135,145,pr2,Observation.ndjson#line 145
+o0146,done,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p025,e0049,2026-09-09T14:10:00Z,2026-09-09T15:10:00Z,11.3,g/dL,,,L,12,16,pr6,Observation.ndjson#line 146
+o0147,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p026,e0050,2026-05-03T13:10:00Z,2026-05-03T14:10:00Z,15.5,g/dL,,,N,12,16,pr4,Observation.ndjson#line 147
+o0148,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p026,e0050,2026-05-03T13:10:00Z,2026-05-03T14:10:00Z,42.3,Cel,,,H,36.1,37.8,pr1,Observation.ndjson#line 148
+o0149,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p026,e0050,2026-05-03T13:10:00Z,2026-05-03T14:10:00Z,129.8,mmHg,,,N,90,130,pr4,Observation.ndjson#line 149
+o0150,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p026,e0050,2026-05-03T13:10:00Z,2026-05-03T14:10:00Z,113.8,beats/min,,,H,60,100,pr1,Observation.ndjson#line 150
+o0151,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p026,e0051,2026-04-15T17:40:00Z,2026-04-15T18:40:00Z,4.4,mmol/L,,,N,3.5,5.1,pr1,Observation.ndjson#line 151
+o0152,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p026,e0051,2026-04-15T17:40:00Z,2026-04-15T18:40:00Z,65.4,mg/dL,,,L,70,110,pr3,Observation.ndjson#line 152
+o0153,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p026,e0051,2026-04-15T17:40:00Z,2026-04-15T18:40:00Z,103.2,mmHg,,,N,90,130,pr6,Observation.ndjson#line 153
+o0154,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,,e0052,2026-04-28T09:55:00Z,2026-04-28T10:55:00Z,0.8,mg/dL,,,N,0.6,1.3,pr5,Observation.ndjson#line 154
+o0155,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p027,e0052,2026-04-28T09:55:00Z,2026-04-28T10:55:00Z,102.3,mmHg,,,N,90,130,pr1,Observation.ndjson#line 155
+o0156,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p027,e0053,2026-07-21T08:55:00Z,2026-07-21T09:55:00Z,139.3,mmol/L,,,N,135,145,pr1,Observation.ndjson#line 156
+o0157,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p027,e0053,2026-07-21T08:55:00Z,2026-07-21T09:55:00Z,,,positive,,,,,pr4,Observation.ndjson#line 157
+o0158,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p028,e0054,2026-03-18T17:40:00Z,2026-03-18T18:40:00Z,13.2,g/dL,,,N,12,16,pr2,Observation.ndjson#line 158
+o0159,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p028,e0054,2026-03-18T17:40:00Z,2026-03-18T18:40:00Z,36.5,Cel,,,N,36.1,37.8,pr1,Observation.ndjson#line 159
+o0160,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p028,e0054,2026-03-18T17:40:00Z,2026-03-18T18:40:00Z,11.6,g/dL,,,L,12,16,pr3,Observation.ndjson#line 160
+o0161,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p028,e0055,2026-05-20T12:10:00Z,2026-05-20T13:10:00Z,85.0,mmHg,,,L,90,130,pr3,Observation.ndjson#line 161
+o0162,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p028,e0055,2026-05-20T12:10:00Z,2026-05-20T13:10:00Z,,,negative,,,,,pr2,Observation.ndjson#line 162
+o0163,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p028,e0055,2026-05-20T12:10:00Z,2026-05-20T13:10:00Z,113.6,beats/min,,,H,60,100,pr6,Observation.ndjson#line 163
+o0164,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p029,e0056,2026-06-06T07:10:00Z,2026-06-06T08:10:00Z,4.1,mmol/L,,,N,3.5,5.1,pr2,Observation.ndjson#line 164
+o0165,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p029,e0056,2026-06-06T07:10:00Z,2026-06-06T08:10:00Z,112.4,mmHg,,,N,90,130,pr6,Observation.ndjson#line 165
+o0166,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p029,e0056,2026-06-06T07:10:00Z,2026-06-06T08:10:00Z,82.7,beats/min,,,N,60,100,pr4,Observation.ndjson#line 166
+o0167,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p029,e0056,2026-06-06T07:10:00Z,2026-06-06T08:10:00Z,149.2,mmHg,,,H,90,130,pr6,Observation.ndjson#line 167
+o0168,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p030,e0057,2026-08-03T16:40:00Z,2026-08-03T17:40:00Z,1.4,mg/dL,,,H,0.6,1.3,pr6,Observation.ndjson#line 168
+o0169,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p030,e0057,2026-08-03T16:40:00Z,2026-08-03T17:40:00Z,0.9,mg/dL,,,N,0.6,1.3,pr2,Observation.ndjson#line 169
+o0170,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p030,e0057,2026-08-03T16:40:00Z,2026-08-03T17:40:00Z,54.5,beats/min,,,L,60,100,pr1,Observation.ndjson#line 170
+o0171,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p030,e0058,2026-03-22T13:55:00Z,2026-03-22T14:55:00Z,1.1,mg/dL,,,N,0.6,1.3,pr5,Observation.ndjson#line 171
+o0172,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p030,e0058,2026-03-22T13:55:00Z,2026-03-22T14:55:00Z,18.0,g/dL,,,H,12,16,pr6,Observation.ndjson#line 172
+o0173,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p030,e0058,2026-03-22T13:55:00Z,2026-03-22T14:55:00Z,1.2,mg/dL,,,N,0.6,1.3,pr1,Observation.ndjson#line 173
+o0174,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p031,e0059,2026-03-25T13:10:00Z,2026-03-25T14:10:00Z,144.2,mmHg,,,H,90,130,pr3,Observation.ndjson#line 174
+o0175,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p031,e0059,2026-03-25T13:10:00Z,2026-03-25T14:10:00Z,,,negative,,,,,pr4,Observation.ndjson#line 175
+o0176,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p031,e0060,2026-09-11T09:10:00Z,2026-09-11T10:10:00Z,132.5,,,,L,135,145,pr2,Observation.ndjson#line 176
+o0177,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p031,,2026-09-11T09:10:00Z,2026-09-11T10:10:00Z,83.7,beats/min,,,N,60,100,pr2,Observation.ndjson#line 177
+o0178,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p031,e0060,2026-09-11T09:10:00Z,2026-09-11T10:10:00Z,31.4,Cel,,,L,36.1,37.8,pr5,Observation.ndjson#line 178
+o0179,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p032,e0061,2026-03-27T13:10:00Z,2026-03-27T14:10:00Z,15.0,g/dL,,,N,12,16,pr3,Observation.ndjson#line 179
+o0180,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p032,e0061,2026-03-27T13:10:00Z,2026-03-27T14:10:00Z,0.8,mg/dL,,,N,0.6,1.3,pr1,Observation.ndjson#line 180
+o0181,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p032,e0061,2026-03-27T13:10:00Z,2026-03-27T14:10:00Z,,,negative,,,,,pr5,Observation.ndjson#line 181
+o0182,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p032,e0062,2026-03-09T13:55:00Z,2026-03-09T14:55:00Z,88.0,mmHg,,,L,90,130,pr1,Observation.ndjson#line 182
+o0183,final,vital-signs,8480-6,http://example.org/codes/sample-obs,Systolic BP,p032,e0062,2026-03-09T13:55:00Z,2026-03-09T14:55:00Z,112.3,mmHg,,,N,90,130,pr4,Observation.ndjson#line 183
+o0184,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p032,e0063,2026-02-21T17:25:00Z,2026-02-21T18:25:00Z,43.6,Cel,,,H,36.1,37.8,pr2,Observation.ndjson#line 184
+o0185,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p032,e0063,2026-02-21T17:25:00Z,2026-02-21T18:25:00Z,,,positive,,,,,pr5,Observation.ndjson#line 185
+o0186,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p032,e0063,2026-02-21T17:25:00Z,2026-02-21T18:25:00Z,57.3,beats/min,,,L,60,100,pr3,Observation.ndjson#line 186
+o0187,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p032,e0063,2026-02-21T17:25:00Z,2026-02-21T18:25:00Z,38.0,Cel,,,H,36.1,37.8,pr4,Observation.ndjson#line 187
+o0188,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p033,e0064,2026-03-17T10:55:00Z,2026-03-17T11:55:00Z,131.2,mg/dL,,,H,70,110,pr6,Observation.ndjson#line 188
+o0189,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p033,e0064,2026-03-17T10:55:00Z,2026-03-17T11:55:00Z,13.0,g/dL,,,N,12,16,pr5,Observation.ndjson#line 189
+o0190,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p033,e0064,2026-03-17T10:55:00Z,2026-03-17T11:55:00Z,14.1,g/dL,,,N,12,16,pr1,Observation.ndjson#line 190
+o0191,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p034,e0065,2026-05-15T14:40:00Z,2026-05-15T15:40:00Z,,,positive,,,,,pr6,Observation.ndjson#line 191
+o0192,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p034,e0065,2026-05-15T14:40:00Z,2026-05-15T15:40:00Z,,,negative,,,,,pr3,Observation.ndjson#line 192
+o0193,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p034,e0065,2026-05-15T14:40:00Z,2026-02-01T10:00:00,,,positive,,,,,pr6,Observation.ndjson#line 193
+o0194,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p034,e0065,2026-05-15T14:40:00Z,2026-05-15T15:40:00Z,96.7,beats/min,,,N,60,100,pr4,Observation.ndjson#line 194
+o0195,final,vital-signs,8867-4,http://example.org/codes/sample-obs,Heart rate,p034,e0066,2026-08-16T08:40:00Z,2026-08-16T09:40:00Z,61.6,beats/min,,,N,60,100,pr3,Observation.ndjson#line 195
+o0196,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p034,e0066,2026-08-16T08:40:00Z,2026-08-16T09:40:00Z,58.5,mg/dL,,,L,70,110,pr2,Observation.ndjson#line 196
+o0197,final,laboratory,2160-0,http://example.org/codes/sample-obs,Creatinine,p034,e0066,2026-08-16T08:40:00Z,2026-08-16T09:40:00Z,0.8,mg/dL,,,N,0.6,1.3,pr4,Observation.ndjson#line 197
+o0198,final,laboratory,718-7,http://example.org/codes/sample-obs,Hemoglobin,p035,e0067,2026-03-17T10:10:00Z,2026-03-17T11:10:00Z,11.5,g/dL,,,L,12,16,pr6,Observation.ndjson#line 198
+o0200,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p035,e0067,2026-03-17T10:10:00Z,2026-03-17T11:10:00Z,4.4,mmol/L,,,N,3.5,5.1,pr1,Observation.ndjson#line 199
+o0201,final,laboratory,2823-3,http://example.org/codes/sample-obs,Potassium,p036,e0068,2026-07-16T15:10:00Z,2026-07-16T16:10:00Z,5.9,mmol/L,,,H,3.5,5.1,pr6,Observation.ndjson#line 200
+o0202,final,vital-signs,8310-5,http://example.org/codes/sample-obs,Body temperature,p036,e0068,2026-07-16T15:10:00Z,2026-07-16T16:10:00Z,30.4,Cel,,,L,36.1,37.8,pr1,Observation.ndjson#line 201
+o0203,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p036,e0068,2026-07-16T15:10:00Z,2026-07-16T16:10:00Z,110.1,mg/dL,,,H,70,110,pr5,Observation.ndjson#line 202
+o0204,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p036,e0069,2026-05-23T10:55:00Z,2026-05-23T11:55:00Z,,,negative,,,,,pr6,Observation.ndjson#line 203
+o0205,final,laboratory,2951-2,http://example.org/codes/sample-obs,Sodium,p036,e0069,2026-05-23T10:55:00Z,2026-05-23T11:55:00Z,115.5,mmol/L,,,L,135,145,pr4,Observation.ndjson#line 204
+o0206,final,survey,SCR-1,http://example.org/codes/sample-obs,Sample screening,p036,e0069,2026-05-23T10:55:00Z,2026-05-23T11:55:00Z,,,negative,,,,,pr3,Observation.ndjson#line 205
+o0105,final,laboratory,2345-7,http://example.org/codes/sample-obs,Glucose,p018,e0036,2026-04-23T15:25:00Z,2026-04-23T16:25:00Z,60.9,mg/dL,,,L,70,110,pr6,Observation.ndjson#line 207
+f46742ee-2cd6-4b0e-be4c-42396a4b1c08,final,,2951-2,http://example.org/codes/sample-obs,Sodium,ef8bf7ff-3065-4cdb-9768-00162decc00a,a246c5ce-6c4f-4940-bb46-a28b86638625,2026-06-01T09:10:00Z,,139,mmol/L,,,,,,,transaction.json#entry[3]

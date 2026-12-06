@@ -1,0 +1,122 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "http://example.org/fhir/Practitioner/pr1",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr1",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/practitioner-id",
+            "value": "PR-101"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Samplemd",
+            "given": [
+              "Oscar"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://example.org/codes/qualification",
+                  "code": "MD"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Practitioner/pr2",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr2",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/practitioner-id",
+            "value": "PR-102"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Fakedoc",
+            "given": [
+              "Papa"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://example.org/codes/qualification",
+                  "code": "MD"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Practitioner/pr3",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr3",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/practitioner-id",
+            "value": "PR-103"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Fakedoc",
+            "given": [
+              "Mike"
+            ]
+          }
+        ],
+        "qualification": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://example.org/codes/qualification",
+                  "code": "RN"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "http://example.org/fhir/Practitioner/pr4",
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "pr4",
+        "identifier": [
+          {
+            "system": "http://example.org/fhir/practitioner-id",
+            "value": "PR-104"
+          }
+        ],
+        "active": true,
+        "name": [
+          {
+            "family": "Samplemd",
+            "given": [
