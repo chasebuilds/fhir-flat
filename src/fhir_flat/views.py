@@ -93,6 +93,7 @@ encounter_id = { path = "encounter", ref = "Encounter" }
 effective = "effective[x]"
 issued = "issued"
 value_number = "valueQuantity.value"
+value_comparator = "valueQuantity.comparator"
 value_unit = "valueQuantity.unit"
 value_string = "valueString"
 value_code = "valueCodeableConcept.coding.first().code"
@@ -229,6 +230,8 @@ class View:
 
     def knows(self, key: str) -> bool:
         exact, poly = self._tops()
+        # '_birthDate' holds the id and extensions of the primitive 'birthDate' (FHIR JSON).
+        key = key[1:] if key.startswith("_") and len(key) > 1 else key
         if key in exact:
             return True
         return any(key.startswith(p) and len(key) > len(p) and key[len(p)].isupper()

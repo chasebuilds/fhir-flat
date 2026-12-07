@@ -40,12 +40,12 @@ built-in views and allowed-code lists are small approximations meant to be edite
 
 Numbers below are from the committed synthetic demo (7 files: 2 bundles, 4 NDJSON files and 1 truncated JSON file).
 
-- How clean is a feed? 390 resources in 7 files hold 388 flattenable rows (2 have an unknown type); 344 resources are clean and 46 carry at least one finding. There are 48 findings (35 error, 13 warning), and every rule fires exactly the number of times the generator planted it.
+- How clean is a feed? 390 resources in 7 files hold 388 flattenable rows (2 have an unknown type); 341 resources are clean and 49 carry at least one finding or an unmapped element (`FF015` is reported once per path, so the other resources that carry the same path count as flagged too). There are 48 findings (35 error, 13 warning), and every rule fires exactly the number of times the generator planted it.
 - Do the references hold together? 4 references dangle: an encounter to a missing patient, an observation to a missing encounter, a medication request to a missing practitioner and a `urn:uuid` in the transaction bundle. 72 of 74 encounters resolve to a patient, and 207 of 208 observations resolve to a patient and 207 to an encounter.
 - Which dates cannot be trusted? 4 are the wrong shape and 3 cannot exist on a calendar; 2 encounters end before they start, 3 observations are dated before the patient was born and 2 encounters start after the patient died.
 - How complete is each table? Of 42 patient rows 41 have a birth date and 40 an MRN, and the ethnicity extension fills 19 (45%). Of 208 observations 175 carry a number and 33 a string; no observation uses a coded value, so that column is 0%.
 - Did the shape change? 2 paths appear that the views do not map: `Patient.favouriteColor` in 3 resources and `Observation.deviceNote` in 2, each reported once with its count.
-- What do the results look like? 175 observations are numeric; senders flagged 94 of them high or low, and sodium is flagged most often (17 results).
+- What do the results look like? 175 observations are numeric; senders flagged 94 of them high or low, and sodium is flagged most often (17 results, of 23 sodium results). The generator sets these flag rates, so they describe the demo, not any real population.
 
 - Stdlib only at runtime (Python 3.11+). No dependencies.
 - Outputs: CSV per view, JSON summary, text report, and a self-contained HTML report with inline SVG charts and tabs, light and dark themes (no CDN, no external assets, no chart library).
@@ -187,6 +187,7 @@ encounter_id = { path = "encounter", ref = "Encounter" }
 effective = "effective[x]"
 issued = "issued"
 value_number = "valueQuantity.value"
+value_comparator = "valueQuantity.comparator"
 value_unit = "valueQuantity.unit"
 value_string = "valueString"
 value_code = "valueCodeableConcept.coding.first().code"
@@ -332,7 +333,7 @@ the resource type and id, the element path and a pointer, so the viewer can high
 fhir-flat 0.1.0 report
 7 files, 2 bundles, 390 resources
 388 rows in 7 views: patients 42, encounters 74, observations 208, conditions 30, medication_requests 25, practitioners 6, organizations 3
-48 issues (35 error, 13 warning) in 46 resources; 344 resources clean
+48 issues (35 error, 13 warning) in 49 resources; 341 resources clean
 resource types: (unknown) 2, Condition 30, Encounter 74, MedicationRequest 25, Observation 208, Organization 3, Patient 42, Practitioner 6
 
 rule   sev      count  title
@@ -351,7 +352,7 @@ python -m venv .venv
 .venv/Scripts/python -m ruff check .
 ```
 
-The suite has 1,160 tests: the path engine with its edge cases and errors, the date checks, the
+The suite has 1,189 tests: the path engine with its edge cases and errors, the date checks, the
 views loader, every rule with passing and failing inputs, reference resolution, flattening,
 completeness, the seeded generator at several seeds, the CLI, byte-for-byte checks of every file
 in `examples/`, the HTML report, and repository hygiene. `python -m fhir_flat demo examples/demo`
@@ -364,7 +365,11 @@ regenerates the examples; a test fails if they drift.
 - Drift is checked at the top level of each resource only; nested unknown elements are not reported.
 - `FF005` and the cross-resource rules (`FF013`, `FF014`) look inside the files you give it, so a reference to a resource in an export you did not load is reported as dangling.
 - Resource types outside the seven supported ones are counted but not flattened or checked. `FF004` uses a built-in list of R4 type names written from memory.
-- Partial dates compare by their first moment; a date with no zone is read as UTC.
+- Partial dates cover a range (`2026-01` is all of January), and `FF012`, `FF013` and `FF014` fire only when the order holds for every moment both values can mean. When only one of the two has a zone, the zoneless one is widened by 14 hours each way; two zoneless values are read in the same zone.
+- A column such as `code.coding.first().code` takes the first coding of a CodeableConcept, in the order the sender wrote them; a second coding (another system for the same concept) is not in the table. Edit the view with `where(system='...')` to pick one system.
+- `modifierExtension` is accepted without being read. A resource that carries one may mean something different from its flattened row; check those by hand.
+- `FF003` flags a repeated id, but both copies stay in the table, and `meta.versionId` is not used to pick the newest. A history bundle or two exports of the same resource will show double rows.
+- An absolute reference such as `http://example.org/fhir/Patient/p1` is matched on its last `Patient/p1` only; the server base is not compared. A conditional reference (`Patient?identifier=...`) is reported as `FF005`.
 - It reads files; it does not call a server, and there is no network code.
 
 ## License

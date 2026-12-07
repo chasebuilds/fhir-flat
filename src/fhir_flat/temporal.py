@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import calendar
 import re
+from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 
 _DATE = re.compile(r"(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?", re.ASCII)
@@ -59,6 +60,49 @@ def parse_temporal(s: object, kind: str) -> datetime | None:
         off = timedelta(hours=int(tz[1:3]), minutes=int(tz[4:6]))
         dt = dt - off if tz[0] == "+" else dt + off
     return dt
+
+
+# A value with no zone could sit anywhere from UTC-12:00 to UTC+14:00.
+ZONE_SLACK = timedelta(hours=14)
+
+
+@dataclass(frozen=True)
+class Span:
+    """Earliest and latest moment a value can mean (UTC), and whether it carried a zone."""
+
+    lo: datetime
+    hi: datetime
+    zoned: bool
+
+
+def span(s: object, kind: str) -> Span | None:
+    """The range a value covers: '2024' is the whole year, '2024-03' the whole month."""
+    lo = parse_temporal(s, kind)
+    if lo is None or not isinstance(s, str):
+        return None
+    g = _parts(s, kind)[1]  # type: ignore[index]
+    if g[3] is not None:
+        return Span(lo, lo, True)
+    if g[2]:
+        hi = lo + timedelta(days=1)
+    elif g[1]:
+        hi = lo.replace(year=lo.year + (lo.month == 12), month=lo.month % 12 + 1)
+    else:
+        hi = lo.replace(year=lo.year + 1)
+    return Span(lo, hi - timedelta(microseconds=1), False)
+
+
+def surely_before(a: Span, b: Span) -> bool:
+    """True only when every moment a can mean is earlier than every moment b can mean.
+
+    Two zoneless values are read in the same (unknown) zone; when only one has a zone, the
+    zoneless one is widened by the full range of zones.
+    """
+    a_hi, b_lo = a.hi, b.lo
+    if a.zoned != b.zoned:
+        a_hi += ZONE_SLACK if not a.zoned else timedelta(0)
+        b_lo -= ZONE_SLACK if not b.zoned else timedelta(0)
+    return a_hi < b_lo
 
 
 def parse_any(s: object) -> datetime | None:

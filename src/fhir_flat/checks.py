@@ -10,7 +10,7 @@ from typing import Any
 from fhir_flat.model import KNOWN_TYPES, SUPPORTED, Issue, Item, Ptr, display_path
 from fhir_flat.paths import evaluate, locate
 from fhir_flat.refs import Resolver, iter_refs
-from fhir_flat.temporal import check_temporal, parse_any, parse_temporal
+from fhir_flat.temporal import Span, check_temporal, span, surely_before
 from fhir_flat.util import is_blank
 from fhir_flat.views import View
 
@@ -24,6 +24,7 @@ class Drift:
     file: str
     where: str
     ptr: Ptr
+    keys: tuple[tuple[str, str], ...] = ()
 
 
 def _scan(node: Any, ptr: Ptr, codings: list[Ptr], quants: list[Ptr]) -> None:
@@ -33,7 +34,8 @@ def _scan(node: Any, ptr: Ptr, codings: list[Ptr], quants: list[Ptr]) -> None:
             if k == "coding" and isinstance(v, list):
                 codings.extend(p + (i,) for i, c in enumerate(v)
                                if isinstance(c, dict) and is_blank(c.get("system")))
-            elif k == "valueQuantity" and isinstance(v, dict) and is_blank(v.get("unit")):
+            elif (k == "valueQuantity" and isinstance(v, dict) and is_blank(v.get("unit"))
+                  and not is_blank(v.get("value"))):
                 quants.append(p)
             _scan(v, p, codings, quants)
     elif isinstance(node, list):
@@ -111,24 +113,26 @@ def check_items(items: list[Item], views: dict[str, View], resolver: Resolver
                         add("FF011", it, ptr, f"'{v}' is not one of {', '.join(allowed)}")
             for k in res:
                 if not view.knows(k):
-                    drift.setdefault((view.name, k), [0, it, (k,), rt])[0] += 1
+                    d = drift.setdefault((view.name, k), [0, it, (k,), rt, []])
+                    d[0] += 1
+                    d[4].append(it.key)
         _relational(it, rt, resolver, add)
     out: list[Drift] = []
     order = {n: i for i, n in enumerate(views)}
-    for (vname, key), (n, it, ptr, rt) in sorted(drift.items(),
+    for (vname, key), (n, it, ptr, rt, keys) in sorted(drift.items(),
                                                 key=lambda kv: (order[kv[0][0]], kv[0][1])):
-        out.append(Drift(vname, rt, f"{rt}.{key}", n, it.file, it.where, ptr))
+        out.append(Drift(vname, rt, f"{rt}.{key}", n, it.file, it.where, ptr, tuple(keys)))
         issues.append(Issue("FF015", it.file, it.where, rt, it.eid, f"{rt}.{key}",
                             f"{rt}.{key} appears in {n} resource{'s' if n != 1 else ''} but view "
                             f"'{vname}' does not map it", ptr))
     return issues, out
 
 
-def _first_time(res: Any, expr: str, kind: str = "dateTime"):
+def _first_time(res: Any, expr: str, kind: str = "dateTime") -> tuple[Span, Ptr] | None:
     for v, ptr in evaluate(expr, res):
-        dt = parse_temporal(v, kind)
-        if dt:
-            return dt, ptr
+        got = span(v, kind)
+        if got:
+            return got, ptr
     return None
 
 
@@ -142,27 +146,30 @@ def _subject_patient(it: Item, resolver: Resolver) -> Item | None:
 
 
 def _relational(it: Item, rt: str, resolver: Resolver, add: Any) -> None:
+    # Partial dates cover a range ('2026-01' is all of January), so a pair is flagged only
+    # when the order holds for every moment both values can mean.
     res = it.resource
     if rt == "Encounter":
         start = _first_time(res, "period.start")
         end = _first_time(res, "period.end")
-        if start and end and end[0] < start[0]:
+        if start and end and surely_before(end[0], start[0]):
             add("FF012", it, end[1], f"period ends {res['period']['end']} before it starts "
                 f"{res['period']['start']}")
         pat = _subject_patient(it, resolver)
         if start and pat:
             died = _first_time(pat.resource, "deceasedDateTime")
-            if died and start[0] > died[0]:
+            if died and surely_before(died[0], start[0]):
                 add("FF014", it, start[1], f"encounter starts after Patient/{pat.eid} died "
                     f"({pat.resource['deceasedDateTime']})")
     elif rt == "Observation":
-        eff = _first_time(res, "effectiveDateTime") or _first_time(res, "effectivePeriod.start")
+        eff = (_first_time(res, "effectiveDateTime") or _first_time(res, "effectivePeriod.start")
+               or _first_time(res, "effectiveInstant", "instant"))
         pat = _subject_patient(it, resolver)
         if eff and pat:
             for v, _ in evaluate("birthDate", pat.resource):
-                born = parse_any(v) or parse_temporal(v, "date")
-                if born and eff[0] < born:
-                    add("FF013", it, eff[1], f"effective {eff[0].date()} is before Patient/"
+                born = span(v, "date")
+                if born and surely_before(eff[0], born):
+                    add("FF013", it, eff[1], f"effective {eff[0].lo.date()} is before Patient/"
                         f"{pat.eid} was born ({v})")
 
 

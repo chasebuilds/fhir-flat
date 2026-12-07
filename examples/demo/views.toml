@@ -75,6 +75,7 @@ encounter_id = { path = "encounter", ref = "Encounter" }
 effective = "effective[x]"
 issued = "issued"
 value_number = "valueQuantity.value"
+value_comparator = "valueQuantity.comparator"
 value_unit = "valueQuantity.unit"
 value_string = "valueString"
 value_code = "valueCodeableConcept.coding.first().code"

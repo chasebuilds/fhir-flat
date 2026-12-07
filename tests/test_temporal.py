@@ -109,3 +109,27 @@ def test_parsed_values_order_correctly():
     a = parse_temporal("2026-01-01T09:00:00Z", "instant")
     b = parse_temporal("2026-01-01T09:00:00+01:00", "instant")
     assert b < a
+
+
+def test_span_covers_the_precision():
+    from datetime import UTC, datetime
+
+    from fhir_flat.temporal import span
+
+    s = span("2024-02", "dateTime")
+    assert s and s.lo == datetime(2024, 2, 1, tzinfo=UTC) and not s.zoned
+    assert s.hi.date().isoformat() == "2024-02-29"
+    assert span("2024-12", "dateTime").hi.year == 2024
+    assert span("2024", "date").hi.date().isoformat() == "2024-12-31"
+    full = span("2024-01-01T10:00:00+02:00", "dateTime")
+    assert full and full.zoned and full.lo == full.hi == datetime(2024, 1, 1, 8, tzinfo=UTC)
+    assert span("2024-13", "dateTime") is None
+
+
+def test_surely_before_widens_only_against_a_zone():
+    from fhir_flat.temporal import span, surely_before
+
+    day, other = span("2026-01-01", "date"), span("2026-01-02", "date")
+    assert surely_before(day, other)
+    assert not surely_before(day, span("2026-01-02T05:00:00Z", "dateTime"))
+    assert surely_before(day, span("2026-01-02T20:00:00Z", "dateTime"))

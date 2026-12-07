@@ -164,7 +164,9 @@ def test_answer_results(demo_an):
     top = max(names, key=lambda k: (names[k], k))
     assert f"{len(nums)} observations are numeric; senders flagged {len(flagged)} of them high " \
            f"or low" in FLAT
-    assert top == "Sodium" and f"sodium is flagged most often ({names[top]} results)" in FLAT
+    total = sum(1 for o in nums if o["display"] == top)
+    assert top == "Sodium" and f"sodium is flagged most often ({names[top]} results, of " \
+        f"{total} sodium results)" in FLAT
 
 
 # Hand-worked examples.

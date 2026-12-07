@@ -10,8 +10,9 @@
     "issues": 48,
     "errors": 35,
     "warnings": 13,
-    "flagged": 46,
-    "clean": 344
+    "flagged": 49,
+    "clean": 341,
+    "unchecked": 0
   },
   "resource_types": {
     "(unknown)": 2,
@@ -157,6 +158,7 @@
         "effective",
         "issued",
         "value_number",
+        "value_comparator",
         "value_unit",
         "value_string",
         "value_code",
@@ -956,6 +958,13 @@
               3
             ]
           ]
+        },
+        {
+          "name": "value_comparator",
+          "filled": 0,
+          "rate": 0.0,
+          "distinct": 0,
+          "top": []
         },
         {
           "name": "value_unit",

@@ -112,7 +112,7 @@ def test_totals(demo_an):
     t = demo_an.totals
     assert (t["files"], t["bundles"], t["resources"], t["flattened"]) == (7, 2, 390, 388)
     assert (t["issues"], t["errors"], t["warnings"]) == (48, 35, 13)
-    assert (t["flagged"], t["clean"]) == (46, 344)
+    assert (t["flagged"], t["clean"], t["unchecked"]) == (49, 341, 0)
 
 
 def test_drift_paths(demo_an):

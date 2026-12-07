@@ -154,11 +154,16 @@ def test_custom_views_change_the_tables(example_copy, tmp_path, capsys):
 
 
 def test_module_entry_point(tmp_path):
+    import os
     import subprocess
     import sys
+    from pathlib import Path
 
+    src = str(Path(__file__).resolve().parents[1] / "src")
+    env = {**os.environ,
+           "PYTHONPATH": os.pathsep.join(filter(None, [src, os.environ.get("PYTHONPATH")]))}
     r = subprocess.run([sys.executable, "-m", "fhir_flat", "rules"], capture_output=True,
-                       text=True, check=False)
+                       text=True, check=False, env=env)
     assert r.returncode == 0 and "FF016" in r.stdout
 
 

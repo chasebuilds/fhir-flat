@@ -35,7 +35,12 @@ class Analysis:
 
     @property
     def totals(self) -> dict[str, int]:
-        flagged = sum(1 for k in self.by_key if k in self.item_by_key)
+        # A resource counts as flagged when a finding names it or it carries a drift path
+        # (FF015 is reported once per path, so the other carriers have no finding of their own).
+        keys = {k for k in self.by_key if k in self.item_by_key}
+        keys.update(k for d in self.drift for k in d.keys)
+        flagged = len(keys)
+        clean = sum(1 for i in self.items if i.rtype in SUPPORTED and i.key not in keys)
         errors = sum(1 for i in self.issues if i.severity == "error")
         return {
             "files": len(self.files), "bundles": self.bundles, "resources": len(self.items),
@@ -43,7 +48,8 @@ class Analysis:
             "skipped": sum(1 for i in self.items if i.rtype in KNOWN_TYPES
                            and i.rtype not in SUPPORTED and i.rtype != "Bundle"),
             "issues": len(self.issues), "errors": errors, "warnings": len(self.issues) - errors,
-            "flagged": flagged, "clean": len(self.items) - flagged,
+            "flagged": flagged, "clean": clean,
+            "unchecked": len(self.items) - flagged - clean,
         }
 
 

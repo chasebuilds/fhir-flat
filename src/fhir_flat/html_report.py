@@ -18,6 +18,7 @@ EXTRA_CSS = """
 .jl{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace;font-size:12.5px;padding:0 6px;
 border-radius:6px;white-space:pre;overflow-x:auto}
 .jl .no{color:var(--muted);display:inline-block;width:2.6em;user-select:none}
+#vfindings td{overflow-wrap:break-word}
 .jl.bad{background:var(--bad);color:#fff;font-weight:600}
 .jl.warn{background:var(--warn);color:#2b1d16;font-weight:600}
 .jl.bad .no,.jl.warn .no{color:inherit;opacity:.7}
@@ -28,6 +29,9 @@ border-radius:999px;padding:4px 12px;font:inherit;font-size:12px;cursor:pointer}
 .vpanel h3{font-size:14px;margin:14px 0 4px}
 .track{fill:var(--track)}
 details{margin:6px 0}summary{cursor:pointer;font-size:13px}
+.chart{overflow-x:auto}.chart svg{min-width:640px;display:block}
+.jl .tag{font-size:11px;margin-left:10px;padding:0 6px;border-radius:999px;
+border:1px solid currentColor;font-weight:600}
 """
 
 JS = """
@@ -39,7 +43,7 @@ function show(id){if(tabs.indexOf(id)<0)id='overview';
 tabs.forEach(function(x){var s=document.getElementById(x);if(s)s.hidden=(x!==id);
 var a=document.querySelector('nav a[href="#'+x+'"]');if(a)a.classList.toggle('on',x===id);});}
 window.addEventListener('hashchange',function(){show(location.hash.slice(1));});
-show(location.hash.slice(1));window.scrollTo(0,0);
+show(location.hash.slice(1)||p.get('tab')||'');window.scrollTo(0,0);
 setTimeout(function(){window.scrollTo(0,0);},0);
 document.getElementById('theme').addEventListener('click',function(){
 var r=document.documentElement,d=r.getAttribute('data-theme');
@@ -72,12 +76,12 @@ def _tile(k: str, v: str, hi: bool = False) -> str:
 
 
 def _table(headers: list[str], rows: list[list[Any]], left: int = 1,
-           ids: list[str] | None = None, table_id: str = "") -> str:
-    head = "".join(f'<th class="{"" if i < left else "n"}">{_e(h)}</th>'
+           ids: list[str] | None = None, table_id: str = "", raw: bool = False) -> str:
+    head = "".join(f'<th scope="col" class="{"" if i < left else "n"}">{_e(h)}</th>'
                    for i, h in enumerate(headers))
     body = []
     for k, r in enumerate(rows):
-        cells = "".join(f'<td class="{"" if i < left else "n"}">{_e(c)}</td>'
+        cells = "".join(f'<td class="{"" if i < left else "n"}">{c if raw else _e(c)}</td>'
                         for i, c in enumerate(r))
         attr = f' data-rule="{_e(ids[k])}"' if ids else ""
         body.append(f"<tr{attr}>{cells}</tr>")
@@ -102,7 +106,7 @@ def hbar(items: list[tuple[str, int, int]], aria: str, left: int = 112) -> str:
                  f'{_e(label)}</text><rect class="bar b{c}" x="{left}" y="{y + 3}" '
                  f'width="{max(bw, 1.5):.1f}" height="{row - 8}" rx="4"><title>{_e(label)}: {v}'
                  f'</title></rect><text x="{left + bw + 6:.1f}" y="{y + 15}">{v}</text>')
-    return "".join(p) + "</svg>"
+    return '<div class="chart">' + "".join(p) + "</svg></div>"
 
 
 def fillbars(cols: list[dict[str, Any]], aria: str, rows: int) -> str:
@@ -123,7 +127,7 @@ def fillbars(cols: list[dict[str, Any]], aria: str, rows: int) -> str:
                  f'{rows}'
                  f'</title></rect><text x="{left + span + 6}" y="{y + 14}">'
                  f'{c["rate"]:.0%}</text>')
-    return "".join(p) + "</svg>"
+    return '<div class="chart">' + "".join(p) + "</svg></div>"
 
 
 def json_lines(value: Any, marks: dict[tuple[Any, ...], str],
@@ -187,18 +191,24 @@ def viewer_html(an: Analysis) -> str:
             continue
         if n != last + 1:
             lines += '<div class="jl"><span class="no"></span>...</div>'
-        lines += f'<div class="jl {c}"><span class="no">{n + 1}</span>{_e(t)}</div>'
+        tag = f'<span class="tag">{"error" if c == "bad" else "warning"}</span>' if c else ""
+        lines += f'<div class="jl {c}"><span class="no">{n + 1}</span>{_e(t)}{tag}</div>'
         last = n
     if last != len(jl) - 1:
         lines += '<div class="jl"><span class="no"></span>...</div>'
-    rows = [[i.rule, i.severity, display_path(i.rtype, i.ptr) if i.ptr else "-", i.text]
-            for i in issues]
+    # <wbr> after each dot lets a long element path break between names in the narrow panel.
+    rows = [[_e(i.rule), _e(i.severity),
+             _e(display_path(i.rtype, i.ptr)).replace(".", ".<wbr>") if i.ptr else "-",
+             _e(i.text)] for i in issues]
+    found = _table(["Rule", "Severity", "Element", "Text"], rows, 4, table_id="vfindings",
+                   raw=True)
     where = f"{key[0]} {key[1]}".strip()
     return (f'<p class="note">{_e(it.rtype)} {_e(it.eid or "(no id)")} in {_e(where)}. '
-            "Highlighted lines are the elements a rule flagged; a line marked missing shows where "
-            f'an element should be.</p><div class="split"><div class="panel" style="margin:0">'
+            "Highlighted lines are the elements a rule flagged, tagged error or warning; a line "
+            "marked missing shows where an element should be.</p>"
+            '<div class="split"><div class="panel" style="margin:0">'
             f'{lines}</div><div class="panel" style="margin:0"><h2>Findings</h2>'
-            f'{_table(["Rule", "Severity", "Element", "Text"], rows, 4)}</div></div>')
+            f"{found}</div></div>")
 
 
 def _view_panel(an: Analysis, c: dict[str, Any], first: bool) -> str:
@@ -222,13 +232,19 @@ def to_html(an: Analysis) -> str:
     tiles = "".join([
         _tile("Files", str(t["files"])), _tile("Bundles", str(t["bundles"])),
         _tile("Resources", num(t["resources"])), _tile("Rows flattened", num(t["flattened"])),
-        _tile("Issues", str(t["issues"]), True), _tile("Errors", str(t["errors"]), True),
-        _tile("Warnings", str(t["warnings"])), _tile("Flagged resources", str(t["flagged"]), True),
-        _tile("Clean resources", str(t["clean"]))])
+        _tile("Findings", str(t["issues"]), True),
+        _tile("Error findings", str(t["errors"]), True),
+        _tile("Warning findings", str(t["warnings"])),
+        _tile("Resources with findings", str(t["flagged"]), True),
+        _tile("Clean resources", str(t["clean"])),
+        *([_tile("Not checked", str(t["unchecked"]))] if t["unchecked"] else [])])
     type_chart = hbar([(k, v, 1) for k, v in sorted(an.type_counts.items())],
                       "Resources by type")
-    rule_chart = hbar([(r, an.rule_counts[r], 4 if RULES[r].severity == "error" else 3)
-                       for r in RULES], "Findings by rule", 60)
+    rule_chart = hbar([(f"{r} {RULES[r].severity}", an.rule_counts[r],
+                        4 if RULES[r].severity == "error" else 3) for r in RULES],
+                      "Findings by rule, labelled error or warning", 112) + (
+        '<div class="legend"><span><span class="sw b4"></span>error</span>'
+        '<span><span class="sw b3"></span>warning</span></div>')
     rule_rows = [[r.id, r.severity, r.title, an.rule_counts[r.id]] for r in RULES.values()]
     view_chart = hbar([(k, len(v[1]), 0) for k, v in an.tables.items()], "Rows per view")
     view_rows = [[k, an.views[k].resource, len(an.views[k].columns), len(v[1]),
@@ -254,7 +270,9 @@ def to_html(an: Analysis) -> str:
             f'data, fhir-flat {__version__}</div></div><nav>{nav}'
             '<button id="theme" type="button">Theme</button></nav></header>')
     sections = f"""
-<section id="overview"><div class="panel"><h2>Overview</h2><div class="tiles">{tiles}</div></div>
+<section id="overview"><div class="panel"><h2>Overview</h2><div class="tiles">{tiles}</div>
+<p class="note">Findings are errors plus warnings. A resource with findings has at least one
+finding or carries a drift path; clean resources are checked and have none.</p></div>
 <div class="panel"><h2>Resources by type</h2>{type_chart}</div>
 <div class="panel"><h2>Findings by rule</h2>{rule_chart}</div></section>
 <section id="views" hidden><div class="panel"><h2>Views</h2>{view_chart}

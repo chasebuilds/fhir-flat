@@ -22,7 +22,7 @@ class Tags(HTMLParser):
         for k, v in attrs:
             if k == "id":
                 self.ids.append(v)
-        if tag not in ("meta", "br", "rect", "path", "input", "link", "img", "hr"):
+        if tag not in ("meta", "br", "rect", "path", "input", "link", "img", "hr", "wbr"):
             self.stack.append(tag)
 
     def handle_endtag(self, tag):
@@ -91,6 +91,15 @@ def test_viewer_shows_missing_line_highlighted(html):
                      r'&quot;unit&quot;: &lt;missing&gt;', html)
 
 
+def test_viewer_findings_cells_can_wrap(html):
+    # The findings panel is a third of the split; long element paths must break, not push the
+    # Text column out of view at 1280 px.
+    assert '<table id="vfindings">' in html and "#vfindings td{overflow-wrap:break-word}" in html
+    table = re.search(r'<table id="vfindings">(.*?)</table>', html).group(1)
+    assert table.count("<th ") == 4 and 'class="n"' not in table
+    assert "Observation.<wbr>valueQuantity.<wbr>unit" in table
+
+
 def test_viewer_names_the_resource(html):
     assert re.search(r"Observation o\d+ in Observation.ndjson line \d+\.", html)
 
@@ -151,3 +160,32 @@ def test_issue_filter_buttons_cover_firing_rules(html, demo_an):
 
 def test_issue_rows_carry_their_rule(html):
     assert len(re.findall(r'<tr data-rule="FF\d{3}">', html)) == 48
+
+
+def test_every_header_cell_has_a_scope(html):
+    assert "<th" in html and all('scope="col"' in t for t in re.findall(r"<th\b[^>]*>", html))
+
+
+def test_every_chart_sits_in_its_own_scroller(html):
+    assert "min-width:640px" in html
+    assert html.count('<div class="chart"><svg') == html.count("<svg")
+
+
+def test_rule_chart_names_the_severity_in_text(html):
+    assert ">FF001 error</text>" in html and ">FF015 warning</text>" in html
+
+
+def test_viewer_tags_highlighted_lines_in_text(html):
+    tags = re.findall(r'<div class="jl (bad|warn)">.*?<span class="tag">(\w+)</span></div>', html)
+    assert tags and all({"bad": "error", "warn": "warning"}[c] == t for c, t in tags)
+
+
+def test_overview_tiles_say_what_they_count(html):
+    for k in ("Findings", "Error findings", "Warning findings", "Resources with findings",
+              "Clean resources"):
+        assert f'<div class="k">{k}</div>' in html
+    assert "Not checked" not in html
+
+
+def test_tab_can_be_chosen_by_query(html):
+    assert "p.get('tab')" in html

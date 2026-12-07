@@ -1,7 +1,7 @@
 fhir-flat 0.1.0 report
 7 files, 2 bundles, 390 resources
 388 rows in 7 views: patients 42, encounters 74, observations 208, conditions 30, medication_requests 25, practitioners 6, organizations 3
-48 issues (35 error, 13 warning) in 46 resources; 344 resources clean
+48 issues (35 error, 13 warning) in 49 resources; 341 resources clean
 resource types: (unknown) 2, Condition 30, Encounter 74, MedicationRequest 25, Observation 208, Organization 3, Patient 42, Practitioner 6
 
 rule   sev      count  title

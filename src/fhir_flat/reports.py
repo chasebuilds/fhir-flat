@@ -26,7 +26,8 @@ def to_text(an: Analysis) -> str:
         f"{num(t['flattened'])} rows in {len(an.views)} views: "
         + ", ".join(f"{k} {len(v[1])}" for k, v in an.tables.items()),
         f"{t['issues']} issues ({t['errors']} error, {t['warnings']} warning) in "
-        f"{t['flagged']} resources; {t['clean']} resources clean",
+        f"{t['flagged']} resources; {t['clean']} resources clean"
+        + (f", {t['unchecked']} not checked" if t["unchecked"] else ""),
         f"resource types: {types}",
         "",
         "rule   sev      count  title",

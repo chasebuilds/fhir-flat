@@ -306,3 +306,61 @@ def test_other_types_without_a_view_are_not_checked():
 
     v = parse_views('[view.a]\nresource = "Patient"\n[view.a.columns]\nid = "id"\n')
     assert not [i for i in run([pat(), obs(status=DEL)], v).issues if i.rule == "FF006"]
+
+
+# Review fixes: partial dates are ranges, not their first moment.
+PARTIAL = [
+    ("end month holds the start", lambda: [pat(), enc(period={
+        "start": "2026-01-15T10:00:00Z", "end": "2026-01"})], []),
+    ("end day holds the start", lambda: [pat(), enc(period={
+        "start": "2026-01-01T09:00:00Z", "end": "2026-01-01"})], []),
+    ("end month before the start", lambda: [pat(), enc(period={
+        "start": "2026-02-01T10:00:00Z", "end": "2025-12"})], ["FF012"]),
+    ("obs year same as birth date", lambda: [pat(birthDate="1980-05-03"), obs(
+        effectiveDateTime="1980")], []),
+    ("obs year before birth year", lambda: [pat(birthDate="1980-05-03"), obs(
+        effectiveDateTime="1979")], ["FF013"]),
+    ("obs on the birth day in a zone east of UTC", lambda: [pat(birthDate="1980-05-03"), obs(
+        effectiveDateTime="1980-05-03T01:00:00+05:00")], []),
+    ("obs instant before birth", lambda: [pat(birthDate="2026-06-01"), obs(
+        effectiveDateTime=DEL, effectiveInstant="2026-01-01T00:00:00Z")], ["FF013"]),
+    ("death month holds the encounter", lambda: [pat(deceasedDateTime="2026-01"), enc()], []),
+    ("death month before the encounter", lambda: [pat(deceasedDateTime="2025-11"), enc()],
+     ["FF014"]),
+]
+
+
+@pytest.mark.parametrize("name,build,want", PARTIAL, ids=[c[0] for c in PARTIAL])
+def test_partial_dates_compare_as_ranges(name, build, want):
+    assert rules(build()) == want
+
+
+def test_primitive_extension_keys_are_not_drift():
+    p = pat(_birthDate={"extension": [{"url": "http://example.org/x", "valueString": "a"}]})
+    assert rules([p]) == []
+    assert rules([pat(_favouriteColor={"id": "x"})]) == ["FF015"]
+
+
+def test_ff010_needs_a_value():
+    assert rules([pat(), obs(valueQuantity={"code": "mg", "system": "http://unitsofmeasure.org"})]
+                 ) == []
+    assert rules([pat(), obs(valueQuantity={"value": 0})]) == ["FF010"]
+
+
+def test_quantity_comparator_has_its_own_column():
+    an = run([pat(), obs(valueQuantity={"value": 5, "comparator": "<", "unit": "mg"})])
+    head, data = an.tables["observations"]
+    row = dict(zip(head, data[0], strict=True))
+    assert (row["value_number"], row["value_comparator"]) == ("5", "<")
+
+
+def test_drift_carriers_are_not_clean():
+    an = run([pat(f"p{i}", favouriteColor="x") for i in range(3)] + [pat("p9")])
+    t = an.totals
+    assert len(an.issues) == 1 and (t["flagged"], t["clean"], t["unchecked"]) == (3, 1, 0)
+
+
+def test_unchecked_types_are_not_called_clean():
+    loc = {"resourceType": "Location", "id": "l1"}
+    t = run([pat(), loc]).totals
+    assert (t["resources"], t["flagged"], t["clean"], t["unchecked"]) == (2, 0, 1, 1)
